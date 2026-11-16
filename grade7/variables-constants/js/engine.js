@@ -10,11 +10,16 @@
   var TOUCH = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   var LITE = params.has('lite') || (TOUCH && !params.has('full'));
   if (LITE) document.documentElement.classList.add('lite');
+  // phones: no WebGL background at all (iPhone Safari runs out of memory otherwise); ?full forces it back
+  var PHONE = LITE && TOUCH && Math.min(screen.width, screen.height) < 700 && !params.has('full');
+  if (PHONE) document.documentElement.classList.add('phone');
+  // light version: never promote elements to 3D layers (each one costs GPU memory on iOS)
+  if (LITE) gsap.config({ force3D: false });
   var EMBED = MODE !== 'show';
   document.documentElement.classList.add('mode-' + MODE);
 
   var Deck = (window.Deck = window.Deck || {});
-  Deck.mode = MODE; Deck.lite = LITE;
+  Deck.mode = MODE; Deck.lite = LITE; Deck.phone = PHONE;
   Deck.extras = Deck.extras || []; Deck.slots = Deck.slots || {};
   // keep real time even when frames are slow (phones, background tabs): never stretch animations
   gsap.ticker.lagSmoothing(0);
@@ -324,7 +329,8 @@
     stage = $('#stage'); canvas = $('#cloud');
     fit(); addEventListener('resize', fit);
     var count = MODE === 'mirror' || MODE === 'preview' ? 6000 : (LITE ? (TOUCH ? 5000 : 9000) : 30000);
-    if (window.Particles) { Particles.boost = count < 10000 ? 1.8 : 1; Particles.init(canvas, count); }
+    if (PHONE) count = 0;
+    if (window.Particles && count) { Particles.boost = count < 10000 ? 1.8 : 1; Particles.init(canvas, count); }
     // fonts must be in before word-splitting measures anything
     waitAssets(function () {
       tl.time(0); runWatchers();

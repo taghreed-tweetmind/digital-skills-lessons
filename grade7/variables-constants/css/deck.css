@@ -201,6 +201,10 @@ body.pv-white #stage::after { background: #fff; }
 .lite #stage, .lite #stage * { filter: none !important; box-shadow: none !important; }
 .lite #grain { display: none; }
 .lite .bgl { will-change: auto; }
+.lite .bgl:not(#bg0) { display: none; }
+.lite .scene > * { will-change: auto; }
+.phone #cloud { display: none; }
+.lite #vignette { background: none; }
 
 .hint { left: 0; right: 0; bottom: 90px; text-align: center; font: 400 30px var(--sans); color: var(--dim); letter-spacing: .04em; }
 .mode-thumb .hint, .mode-mirror .hint, .mode-preview .hint { display: none; }
