@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عرض المقدّمة — الحلقات</title>
+<style>
+  @font-face { font-family: 'Plex Ar'; src: url(assets/fonts/plex-ar-400.woff2) format('woff2'); font-weight: 400; unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: 'Plex Ar'; src: url(assets/fonts/plex-ar-600.woff2) format('woff2'); font-weight: 600; unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: 'Plex Ar'; src: url(assets/fonts/plex-lat-400.woff2) format('woff2'); font-weight: 400; unicode-range: U+0000-024F, U+2000-206F; }
+  @font-face { font-family: 'Plex Ar'; src: url(assets/fonts/plex-lat-600.woff2) format('woff2'); font-weight: 600; unicode-range: U+0000-024F, U+2000-206F; }
+  @font-face { font-family: 'JB'; src: url(assets/fonts/jb-400.woff2) format('woff2'); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #05070d; color: #eef3ff; font-family: 'Plex Ar', system-ui, sans-serif; height: 100vh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+  header { display: flex; gap: 26px; align-items: center; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 17px; }
+  header b { font-family: 'JB', monospace; color: #5fe1ff; font-weight: 400; }
+  header .sp { flex: 1; }
+  #timer { font: 400 30px 'JB', monospace; color: #ffb84d; }
+  main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; padding: 16px 20px; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .lbl { font-size: 14px; color: rgba(238,243,255,.55); }
+  .frame { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  #bar { height: 4px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+  #bar i { display: block; height: 100%; background: #5fe1ff; width: 0; transition: width .3s; margin-right: 0; }
+  #notes { flex: 1; overflow-y: auto; font-size: 26px; line-height: 1.6; white-space: pre-wrap; padding: 14px 18px; background: rgba(255,255,255,.04); border-radius: 10px; }
+  #nextname { font: 400 14px 'JB', monospace; color: rgba(238,243,255,.55); direction: ltr; text-align: right; }
+  footer { display: flex; gap: 10px; padding: 12px 20px; border-top: 1px solid rgba(255,255,255,.1); }
+  button { font: 600 18px 'Plex Ar', sans-serif; padding: 10px 26px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: #0d1424; color: #eef3ff; cursor: pointer; }
+  button.main { background: #5fe1ff; color: #04101a; border: 0; }
+  #lost { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0,0,0,.85); font-size: 22px; text-align: center; padding: 40px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<header>
+  <span>النقرة <b id="cnt">–</b></span>
+  <span>الصفحة <b id="pg">–</b></span>
+  <span id="title"></span>
+  <span class="lbl" id="bname" style="direction:ltr"></span>
+  <span class="sp"></span>
+  <span id="clock" class="lbl"></span>
+  <span id="timer">00:00</span>
+</header>
+<main>
+  <div class="col">
+    <div class="lbl">الآن (ما يراه الفصل)</div>
+    <div class="frame"><iframe id="mirror" src="index.html?mode=mirror"></iframe></div>
+    <div id="bar"><i></i></div>
+    <div class="lbl">ملاحظاتك</div>
+    <div id="notes"></div>
+  </div>
+  <div class="col">
+    <div class="lbl">النقرة التالية</div>
+    <div class="frame"><iframe id="preview" src="index.html?mode=preview"></iframe></div>
+    <div id="nextname"></div>
+  </div>
+</main>
+<footer>
+  <button id="bBack">السابق</button>
+  <button id="bNext" class="main">التالي</button>
+  <button id="bBlack">شاشة سوداء</button>
+  <button id="bReset">تصفير المؤقت</button>
+</footer>
+<div id="lost">افتحي هذه النافذة من العرض نفسه بالضغط على حرف P.<br>إذا كان العرض مفتوحًا، فانتظري ثواني حتى يتصل.</div>
+<script>
+(function () {
+  var main = window.opener, st = null, t0 = null, lastIdx = -1, mirrorReady = false, previewReady = false;
+  var $ = function (s) { return document.querySelector(s); };
+  function send(cmd) { if (main && !main.closed) main.postMessage({ app: 'deck', type: 'cmd', cmd: cmd }, '*'); }
+  function hello() { if (main && !main.closed) { main.postMessage({ app: 'deck', type: 'hello' }, '*'); $('#lost').style.display = st ? 'none' : 'grid'; } else { $('#lost').style.display = 'grid'; } }
+  hello(); setInterval(hello, 3000);
+  function frames(animate) {
+    if (!st) return;
+    var m = $('#mirror').contentWindow, p = $('#preview').contentWindow;
+    if (mirrorReady) m.postMessage({ app: 'deck', type: 'goto', i: st.idx, animate: animate, blank: st.blank }, '*');
+    if (previewReady) p.postMessage({ app: 'deck', type: 'goto', i: st.idx, animate: false }, '*');
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data || {}; if (d.app !== 'deck') return;
+    if (d.type === 'ready') { if (d.mode === 'mirror') mirrorReady = true; else previewReady = true; frames(false); return; }
+    if (d.type !== 'state') return;
+    var animate = st && Math.abs(d.idx - st.idx) === 1;
+    st = d; $('#lost').style.display = 'none';
+    if (st.idx > 0 && t0 === null) t0 = Date.now();
+    var b = st.beats[st.idx], n = st.beats.length;
+    $('#cnt').textContent = (st.idx) + ' / ' + (n - 1);
+    $('#pg').textContent = b.scene;
+    $('#title').textContent = st.scenes[b.scene] || '';
+    $('#bname').textContent = b.name;
+    $('#notes').textContent = b.notes || '—';
+    $('#bar i').style.width = (n > 1 ? st.idx / (n - 1) * 100 : 0) + '%';
+    var nb = st.beats[st.idx + 1];
+    $('#nextname').textContent = nb ? nb.name : 'نهاية العرض';
+    $('#bBlack').textContent = st.blank === 'black' ? 'أعيدي الصورة' : 'شاشة سوداء';
+    if (st.idx !== lastIdx) { frames(animate); lastIdx = st.idx; } else frames(false);
+  });
+  function tick() {
+    var d = new Date(); $('#clock').textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    var s = t0 === null ? 0 : Math.floor((Date.now() - t0) / 1000);
+    $('#timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  setInterval(tick, 500); tick();
+  $('#bNext').onclick = function () { send('next'); };
+  $('#bBack').onclick = function () { send('back'); };
+  $('#bBlack').onclick = function () { send('black'); };
+  $('#bReset').onclick = function () { t0 = st && st.idx > 0 ? Date.now() : null; tick(); };
+  window.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    var k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter', 'n', 'N'].indexOf(k) >= 0) { send('next'); e.preventDefault(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(k) >= 0) { send('back'); e.preventDefault(); }
+    else if (k === 'b' || k === 'B' || k === '.') { send('black'); e.preventDefault(); }
+    else if (k === 'w' || k === 'W' || k === ',') { send('white'); e.preventDefault(); }
+    else if (k === 'F5') e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
