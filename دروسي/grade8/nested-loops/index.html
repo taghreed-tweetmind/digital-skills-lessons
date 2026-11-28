@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحلقات المتداخلة</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="loader">جارٍ التحميل…</div>
+<div id="viewport"><div id="stage">
+<canvas id="bgfx"></canvas>
+
+<!-- 0 البداية -->
+<section class="scene start" id="s-start"><div><p class="hint">اضغطي للبدء</p></div></section>
+
+<!-- 1 القوانين الصفية -->
+<section class="scene" id="s-rules">
+  <p class="kick">قبل أن نبدأ</p><h2>القوانين الصفية</h2>
+  <div class="rules">
+    <div class="rule"><b>1</b>لا أتحدث أثناء الدرس، وأرفع يدي إذا أردت المشاركة.</div>
+    <div class="rule"><b>2</b>أنصت لزميلتي حتى تُنهي فكرتها.</div>
+    <div class="rule"><b>3</b>أرفع بطاقة Plickers بالاتجاه الصحيح حتى يكتمل المسح.</div>
+    <div class="rule"><b>4</b>أشارك مجموعتي في العمل، ولا أعمل عنها.</div>
+    <div class="rule"><b>5</b>الخطأ خطوة في التعلّم، فلا أسخر من أحد.</div>
+    <div class="rule"><b>6</b>أحافظ على المعمل نظيفًا مرتبًا.</div>
+  </div>
+</section>
+
+<!-- 2 العنوان -->
+<section class="scene" id="s-title"><div class="titlep">
+  <p class="kick">المهارات الرقمية · البرمجة بلغة Python · الدرس الثاني</p>
+  <h1>الحلقات المتداخلة</h1>
+  <div class="en">Nested loops</div>
+</div></section>
+
+<!-- 3 سؤال التوقع -->
+<section class="scene pq" id="s-q0">
+  <div class="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff22" stroke-width="8"/><circle class="arc" cx="50" cy="50" r="44" fill="none" stroke="#e8c26a" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="t">60</div></div>
+  <div class="badge">سؤال Plickers · توقّعي</div>
+  <p class="q">ثلاث ضيفات في المجلس، والضيافة قهوة ثم شاي.<br>كم مرة ستقف المضيّفة أمام ضيفة؟</p>
+  <div class="opts">
+    <div class="opt"><span class="L">A</span>5 مرات</div>
+    <div class="opt ok"><span class="L">B</span>6 مرات</div>
+    <div class="opt"><span class="L">C</span>3 مرات</div>
+    <div class="opt"><span class="L">D</span>مرتان</div>
+  </div>
+  <p class="why">نكشف الإجابة بعد أن نمثّل المشهد.</p>
+</section>
+
+<!-- 4 مشهد الضيافة -->
+<section class="scene" id="s-host">
+  <p class="kick">التمهيد</p><h2 style="margin:0">مشهد الضيافة</h2>
+  <div class="hmsg" id="hmsg"></div>
+  <div class="room" id="room">
+    <div class="door"></div><div class="doorlbl">الباب</div>
+    <div class="tray" id="tray"><div class="pot" id="pot">قهوة</div><div class="who">المضيّفة</div></div>
+  </div>
+  <div class="hlog" id="hlog"></div>
+  <div class="warn" id="warn">توقّفي! <b>الضيفة 3</b> لم تأخذ قهوتها بعد، ولا يصح أن يبدأ الشاي.</div>
+</section>
+
+<!-- 5 معايير النجاح -->
+<section class="scene" id="s-crit">
+  <p class="kick">معايير النجاح</p><h2>في نهاية الدرس أستطيع أن…</h2>
+  <div class="crit">
+    <div>أوضح مفهوم الحلقات المتداخلة.</div>
+    <div>أتتبّع تنفيذ حلقة for داخل حلقة for، وأحسب عدد مرات التكرار.</div>
+    <div>أكتب حلقة for داخل حلقة while.</div>
+    <div>أبيّن أثر المسافة البادئة في نتيجة البرنامج.</div>
+    <div>أطبّق قواعد الحلقات المتداخلة، وأذكر مثالًا عليها من الواقع.</div>
+  </div>
+</section>
+
+<!-- 6 روابط الدرس -->
+<section class="scene" id="s-links">
+  <p class="kick">روابط الدرس</p><h2>الحلقة الداخلية تُكمل… ثم نتقدم</h2>
+  <div class="links">
+    <div class="lk" data-in="0"><div class="t">الإتقان والصبر</div><div class="q">«إِنَّ اللَّهَ مَعَ الصَّابِرِينَ»</div><div class="src">سورة البقرة: 153</div><div class="q" style="font-size:34px;margin-top:22px">كما لا تتقدم الحلقة الخارجية حتى تُكمل الداخلية تكراراتها، أصبر على عملي حتى أُتقنه وأُتمّه.</div></div>
+    <div class="lk" data-in="1"><div class="t">في منصات وطني</div><div class="q">عند رصد الدرجات في منصة «مدرستي»: لكل فصل، ثم لكل طالبة فيه… حلقتان متداخلتان تخدمان طالبات المملكة وطلابها.</div></div>
+    <div class="lk" data-in="2"><div class="t">في يومي</div><div class="q">أُرتّب مهامي خطوة خطوة، ولا أنتقل إلى مهمة جديدة حتى أُنهي التي قبلها.</div></div>
+  </div>
+</section>
+
+<!-- 6أ الربط بالرياضيات -->
+<section class="scene" id="s-math">
+  <p class="kick">الربط بالرياضيات</p><h2 style="margin-bottom:20px">كم طريقة لتنسيق ملابسي؟ <span class="tag o" style="font-size:34px;vertical-align:middle">مبدأ العد في الرياضيات</span></h2>
+  <div class="ward">
+    <div class="wgrp"><div class="wl o">بلوزتان (الحلقة الخارجية)</div><div class="wrow" id="wb"></div></div>
+    <div class="wgrp"><div class="wl i">ثلاثة بناطيل (الحلقة الداخلية)</div><div class="wrow" id="wp"></div></div>
+  </div>
+  <div class="outs" id="outs"></div>
+  <div class="gmsg" id="mmsg" style="margin-top:18px;font-size:36px;min-height:80px"></div>
+</section>
+
+<!-- 6ب الربط بالمواد -->
+<section class="scene" id="s-subj">
+  <p class="kick">الربط بالعلوم</p><h2 style="margin-bottom:26px">دورات الكواكب حلقات متداخلة <span class="tag o" style="font-size:34px;vertical-align:middle">العلوم: دورات الكواكب</span></h2>
+  <div class="subj" style="grid-template-columns:minmax(0,1100px);justify-content:center">
+    <div class="lk"><div class="t">السنة دورة الأرض حول الشمس، واليوم دوران الأرض حول نفسها</div>
+      <div class="nest"><div class="nv" id="nv0" style="border-color:#ff5a5a"><span class="nl" style="color:#ff5a5a">السنة · 12 شهرًا</span><div class="nv" id="nv1" style="border-color:#ff8a2a"><span class="nl" style="color:#ff8a2a">الشهر · تقريبًا 4 أسابيع</span><div class="nv" id="nv2" style="border-color:#e8c26a"><span class="nl" style="color:#e8c26a">الأسبوع · 7 أيام</span><div class="nv" id="nv3" style="border-color:#3ddc97"><span class="nl" style="color:#3ddc97">اليوم · 24 ساعة</span><div class="nv" id="nv4" style="border-color:#8fe3ff"><span class="nl" style="color:#8fe3ff">الساعة · 60 دقيقة</span><div class="nv" id="nv5" style="border-color:#a99bff"><span class="nl" style="color:#a99bff">الدقيقة · 60 ثانية</span><div class="nv" id="nv6" style="border-color:#ff3d9a"><span class="nl" style="color:#ff3d9a">الثانية</span></div></div></div></div></div></div></div></div>
+      <div class="gmsg" id="nmsg" style="font-size:30px;min-height:80px;margin-top:16px"></div>
+      </div>
+  </div>
+</section>
+
+<!-- 7 المفهوم -->
+<section class="scene" id="s-def">
+  <p class="kick">المفهوم</p><h2>ما الحلقات المتداخلة؟</h2>
+  <p class="big" data-in="0">وضع حلقة <span class="i">داخل</span> حلقة أخرى يسمّى <b>التداخل</b> (Nesting)، وتسمّى هذه الحلقات <b>الحلقات المتداخلة</b> (Nested loops).</p>
+  <p class="big" data-in="1">يمكن إدخال أي نوع من الحلقات في أي نوع آخر: <span class="lat">for</span> داخل <span class="lat">while</span>، أو <span class="lat">while</span> داخل <span class="lat">for</span>.</p>
+  <p class="big" data-in="2">وحلقات <span class="lat o">for</span> هي الحلقات المتداخلة الأكثر شيوعًا.</p>
+</section>
+
+<!-- 8 لعبة الصناديق -->
+<section class="scene" id="s-grid">
+  <p class="kick">نشاط</p><h2 style="margin-bottom:26px">جولة الصفوف والأعمدة</h2>
+  <div class="gg">
+    <div>
+      <div class="ggrid" id="ggrid"></div>
+      <div class="dirhint">العمود 0 → العمود 1 (من اليسار إلى اليمين كما في Python)</div>
+    </div>
+    <div>
+      <div class="pairbig"><span class="lb">الزوج الحالي</span><div class="pp"><span class="a" id="pa">–</span><span class="b" id="pb">–</span></div><span class="lb"><span class="o">صف</span> ، <span class="i">عمود</span></span></div>
+      <div class="glog" id="glog"></div>
+      <div class="gmsg" id="gmsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 مثال الكتاب 1 -->
+<section class="scene" id="s-ex1">
+  <p class="kick">اكتشفي في Python · مثال الكتاب</p><h2 style="margin-bottom:24px">حلقة for داخل حلقة for</h2>
+  <div class="two">
+    <div>
+      <div class="codebox" id="c1"></div>
+      <div style="margin-top:22px" data-in="1"><span class="tag o">الحلقة الخارجية ← الصفوف i</span><span class="tag i">الحلقة الداخلية ← الأعمدة j</span></div>
+      <div class="ask" data-in="3" data-out="4">توقّعي: كم سطرًا سيُطبع؟</div>
+    </div>
+    <div>
+      <div class="outbox" data-in="4"><span class="lbl">المخرجات</span>i=  0 j=  0
+i=  0 j=  1
+i=  1 j=  0
+i=  1 j=  1
+i=  2 j=  0
+i=  2 j=  1</div>
+      <p class="big" data-in="5" style="font-size:40px;margin-top:26px">تكررت الخارجية <b class="o">3</b> مرات، والداخلية <b class="i">2</b> في كل مرة: <b class="lat">3 × 2 = 6</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 سؤال 1 -->
+<section class="scene pq" id="s-q1">
+  <div class="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff22" stroke-width="8"/><circle class="arc" cx="50" cy="50" r="44" fill="none" stroke="#e8c26a" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="t">60</div></div>
+  <div class="badge">تقويم مرحلي · جماعي</div>
+  <p class="q" style="margin-bottom:18px">غيّرنا في مثال الكتاب <span class="lat">range(2)</span> إلى <span class="lat">range(4)</span>. كم سطرًا سيُطبع؟</p>
+  <div class="codebox" id="cq1" style="font-size:38px;padding:20px 0;margin-bottom:28px;max-width:1100px"></div>
+  <div class="opts">
+    <div class="opt"><span class="L">A</span>7</div>
+    <div class="opt"><span class="L">B</span>6</div>
+    <div class="opt ok"><span class="L">C</span>12</div>
+    <div class="opt"><span class="L">D</span>4</div>
+  </div>
+  <p class="why">3 × 4 = 12 · الداخلية تتكرر 4 مرات مع كل تكرار من تكرارات الخارجية الثلاثة.</p>
+</section>
+
+<!-- 11 مثال الكتاب 2 -->
+<section class="scene" id="s-ex2">
+  <p class="kick">مثال الكتاب · حلٌّ جماعي</p><h2 style="margin-bottom:24px">حلقة for داخل حلقة while</h2>
+  <div class="two">
+    <div>
+      <div class="codebox" id="c2"></div>
+      <div class="ask" data-in="1" data-out="2">حلٌّ جماعي: اكتبن الناتج معًا على السبورة سطرًا سطرًا.</div>
+      <p class="big" data-in="3" style="font-size:38px;margin-top:24px">النوعان مختلفان، والفكرة واحدة: <b class="i">for</b> تُكمل تكراراتها الثلاثة، ثم تزيد <span class="lat">a</span> بمقدار 3.</p>
+    </div>
+    <div class="outbox" data-in="2" style="font-size:34px"><span class="lbl">المخرجات</span>a=  4 i=  0
+a=  4 i=  1
+a=  4 i=  2
+a=  7 i=  0
+a=  7 i=  1
+a=  7 i=  2
+a=  10 i=  0
+a=  10 i=  1
+a=  10 i=  2</div>
+  </div>
+</section>
+
+<!-- 12 المسافة البادئة -->
+<section class="scene" id="s-ind">
+  <p class="kick">مثال الكتاب</p><h2 style="margin-bottom:24px">مسافة بادئة واحدة تغيّر البرنامج كله</h2>
+  <div class="two" style="grid-template-columns:1fr 1fr;gap:40px">
+    <div><p class="big" style="font-size:34px;margin-bottom:10px">قبل: <span class="lat">a=a+3</span> داخل while فقط</p><div class="codebox" id="c3a" style="font-size:36px"></div>
+      <div class="outbox" data-in="2" style="font-size:28px;margin-top:20px;line-height:1.45"><span class="lbl">9 أسطر</span>a=  4 i=  0   a=  4 i=  1   a=  4 i=  2
+a=  7 i=  0   a=  7 i=  1   a=  7 i=  2
+a=  10 i=  0  a=  10 i=  1  a=  10 i=  2</div></div>
+    <div><p class="big" style="font-size:34px;margin-bottom:10px">بعد: <span class="lat">a=a+3</span> داخل for</p><div class="codebox" id="c3b" style="font-size:36px"></div>
+      <div class="outbox" data-in="2" style="font-size:28px;margin-top:20px;line-height:1.45"><span class="lbl">3 أسطر فقط</span>a=  4 i=  0
+a=  7 i=  1
+a=  10 i=  2</div></div>
+  </div>
+  <div class="ask" data-in="1" data-out="2" style="margin-top:26px">هل ستتغير النتيجة؟ ولماذا؟</div>
+  <p class="big concl" data-in="3" style="font-size:44px">المسافة البادئة تحدد <b class="g">إلى أي حلقة ينتمي الأمر</b>.</p>
+</section>
+
+<!-- 13 سؤال 2 -->
+
+
+<!-- 14 القواعد -->
+<section class="scene" id="s-nrules">
+  <p class="kick">قواعد الحلقات المتداخلة</p><h2 style="margin-bottom:26px">أربع قواعد… والضيافة تشرحها</h2>
+  <div class="nrules">
+    <div class="nr" data-in="0"><div class="a">الحلقة الداخلية مدمجة بالكامل داخل الخارجية، ولا تتشابك الحلقات.</div><div class="b">تقديم القهوة يحدث كله داخل جولة القهوة.</div></div>
+    <div class="nr" data-in="1"><div class="a">لا نستخدم المتغير نفسه عدّادًا لحلقتين متداخلتين.</div><div class="b">لكل حلقة اسمها: <span class="lat">drink</span> و<span class="lat">guest</span>.</div></div>
+    <div class="nr" data-in="2"><div class="a">الحلقة الداخلية يجب أن تكتمل أولًا.</div><div class="b">لا يبدأ الشاي حتى تأخذ آخر ضيفة قهوتها.</div></div>
+    <div class="nr" data-in="3"><div class="a">الداخلية تنفّذ جميع تكراراتها لكل تكرار من تكرارات الخارجية.</div><div class="b">كل نوع ضيافة يمرّ على الضيفات الثلاث.</div></div>
+  </div>
+</section>
+
+<!-- 18 الساعة -->
+<section class="scene" id="s-clock">
+  <p class="kick">مثال الكتاب · من الواقع</p><h2 style="margin-bottom:10px">الساعة الرقمية: ثلاث حلقات متداخلة</h2>
+  <div class="codebox" id="c7" style="font-size:34px;max-width:1150px;padding:20px 0"></div>
+  <div class="clock" id="clk"><span class="h">0</span><span class="c">:</span><span class="m">0</span><span class="c">:</span><span class="s">0</span></div>
+  <div class="clocklbl"><span class="o">hour: الخارجية</span><span style="color:#8fe3ff">min: الوسطى</span><span class="i">sec: الداخلية</span></div>
+  <div class="gmsg" id="cmsg" style="margin-top:22px;min-height:96px;font-size:36px"></div>
+</section>
+
+<!-- 19 السؤال الأخير -->
+<section class="scene pq" id="s-q3">
+  <div class="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff22" stroke-width="8"/><circle class="arc" cx="50" cy="50" r="44" fill="none" stroke="#e8c26a" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="t">60</div></div>
+  <div class="badge">تقويم نهائي · فردي</div>
+  <p class="q" style="margin-bottom:18px">في برنامج الساعة: ما السطر الذي يُطبع بعد <span class="lat">0 : 1 : 59</span>؟</p>
+  <div class="codebox" id="cq3" style="font-size:34px;padding:18px 0;margin-bottom:26px;max-width:1100px"></div>
+  <div class="opts">
+    <div class="opt"><span class="L">A</span><span class="cd">0 : 1 : 60</span></div>
+    <div class="opt"><span class="L">B</span><span class="cd">1 : 0 : 0</span></div>
+    <div class="opt ok"><span class="L">C</span><span class="cd">0 : 2 : 0</span></div>
+    <div class="opt"><span class="L">D</span><span class="cd">0 : 2 : 59</span></div>
+  </div>
+  <p class="why">انتهت حلقة الثواني، فتتقدم الدقيقة إلى 2، وتبدأ الثواني من 0 من جديد.</p>
+</section>
+
+<!-- الواجب -->
+<section class="scene" id="s-hw"><div class="titlep">
+  <p class="kick">الواجب</p>
+  <h1 style="font-size:96px">حلّي الواجب على منصة «مدرستي»</h1>
+  <p class="big g" data-in="1" style="font-size:60px;margin-top:60px;font-weight:700">بالتكرار نتعلّم… وبالإتقان نتميّز.</p>
+</div></section>
+
+<div id="grain"></div>
+<div id="prog"></div>
+</div></div>
+
+<div class="ov" id="black"></div><div class="ov" id="white"></div><div class="ov" id="flash"></div>
+<div class="ov" id="help"><h2 style="font-size:34px;text-align:center">أزرار التحكم</h2><table>
+<tr><td>→ ↓ PageDown Space Enter، نقرة يسرى</td><td>النقرة التالية</td></tr>
+<tr><td>← ↑ PageUp Backspace، نقرة يمنى</td><td>النقرة السابقة</td></tr>
+<tr><td>F ، F5</td><td>ملء الشاشة</td></tr>
+<tr><td>B ، .</td><td>شاشة سوداء (أي زر يعيد الصورة)</td></tr>
+<tr><td>W ، ,</td><td>شاشة بيضاء</td></tr>
+<tr><td>P</td><td>عرض المقدّمة (الملاحظات والمؤقت) في نافذة ثانية</td></tr>
+<tr><td>G ، O</td><td>نظرة عامة على كل النقرات</td></tr>
+<tr><td>رقم ثم Enter</td><td>الانتقال إلى صفحة</td></tr>
+<tr><td>Home ، End</td><td>أول نقرة · آخر نقرة</td></tr>
+<tr><td>H ، ?</td><td>هذه المساعدة</td></tr>
+<tr><td>D</td><td>فاحص الأزرار</td></tr>
+<tr><td>L</td><td>خط التقدّم</td></tr>
+<tr><td>Esc</td><td>إغلاق</td></tr>
+</table></div>
+<div class="ov" id="over"></div>
+<div id="keys"></div><div id="jump"></div>
+
+<script src="js/engine.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>
