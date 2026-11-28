@@ -223,3 +223,4 @@ body.lite #bgfx{display:none}
 .wrow svg.pick{filter:drop-shadow(0 0 16px #fff)}
 #s-math #mmsg{position:absolute;left:140px;right:140px;bottom:44px;margin:0}
 #s-math #mmsg{font-size:32px!important;line-height:1.45;bottom:30px!important}
+.timer .t{font-size:44px!important}
