@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عرض المقدّمة — الحلقات المتداخلة</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+html,body{overflow:auto;background:#0b1022;color:#f2f4fb;font-family:Plex,sans-serif}
+.top{display:flex;gap:30px;align-items:center;padding:16px 24px;background:#141b3a;font-size:20px;flex-wrap:wrap}
+.top b{color:#e8c26a}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}
+.box{background:#ffffff0d;border:1px solid #2a3360;border-radius:16px;padding:18px}
+.lbl{color:#9aa3c2;font-size:16px;margin-bottom:6px}
+.now{font-size:28px;font-weight:700}
+.notes{grid-column:1/-1;font-size:30px;line-height:1.6;min-height:200px}
+.btns{display:flex;gap:12px;padding:0 20px 20px}
+button{font:inherit;font-size:20px;padding:12px 26px;border-radius:12px;border:0;background:#2a3360;color:#fff;cursor:pointer}
+#timer{font:700 26px JBM}
+.bar{height:8px;background:#2a3360;border-radius:4px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3d9a,#ff8a2a)}
+</style></head><body>
+<div class="top"><span>النقرة <b id="cnt">–</b></span><span>الصفحة <b id="pg">–</b>: <span id="tt"></span></span><span id="clock"></span><span>المؤقت <span id="timer">00:00</span></span></div>
+<div class="wrap">
+  <div class="box"><div class="lbl">الآن</div><div class="now" id="now">افتحي هذه النافذة بالضغط على P في العرض.</div><div class="bar"><i id="bar" style="width:0"></i></div></div>
+  <div class="box"><div class="lbl">النقرة التالية</div><div class="now" id="nx" style="color:#9aa3c2"></div><div id="nxn" style="color:#9aa3c2;margin-top:8px"></div></div>
+  <div class="box notes"><div class="lbl">ملاحظاتي</div><div id="notes"></div></div>
+</div>
+<div class="btns"><button id="bb">السابق</button><button id="bn">التالي</button><button id="bk">شاشة سوداء</button><button id="br">تصفير المؤقت</button></div>
+<script>
+var show=window.opener,t0=null;
+function hello(){try{if(show&&!show.closed)show.postMessage({type:'hello'},'*')}catch(e){}}
+hello();setInterval(hello,3000);
+addEventListener('message',function(e){var d=e.data||{};if(d.type!=='state')return;
+  document.getElementById('cnt').textContent=(d.beat+1)+' / '+d.total;document.getElementById('pg').textContent=d.page;
+  document.getElementById('tt').textContent=d.title;document.getElementById('now').textContent=d.name+(d.cover?' (الشاشة مغطاة)':'');
+  document.getElementById('nx').textContent=d.nextName;document.getElementById('nxn').textContent=d.nextNotes;
+  document.getElementById('notes').textContent=d.notes;document.getElementById('bar').style.width=(100*d.beat/(d.total-1))+'%';
+  if(d.beat>0&&!t0)t0=Date.now()});
+function cmd(c){try{show.postMessage({cmd:c},'*')}catch(e){}}
+document.getElementById('bb').onclick=function(){cmd('back')};document.getElementById('bn').onclick=function(){cmd('next')};
+document.getElementById('bk').onclick=function(){cmd('black')};document.getElementById('br').onclick=function(){t0=Date.now()};
+addEventListener('keydown',function(e){var k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(k)>=0){cmd('next');e.preventDefault()}
+  if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(k)>=0){cmd('back');e.preventDefault()}
+  if(k==='b'||k==='B'||k==='.')cmd('black')});
+setInterval(function(){var n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  if(t0){var s=Math.floor((Date.now()-t0)/1000);document.getElementById('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}},500);
+</script></body></html>
