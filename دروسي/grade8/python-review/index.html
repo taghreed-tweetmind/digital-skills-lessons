@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة بايثون</title>
+<meta name="claude:search" content="لعبة مراجعة تفاعلية بالعربية لوحدة البرمجة مع بايثون للصف الثاني المتوسط. تتنقل الطالبة بين مراحل على خريطة رحلة، تجيب عن أسئلة اختيار من متعدد وصح وخطأ ومخرجات أكواد، وتفتح كل مرحلة بعد اجتياز التي قبلها. تشبه ألعاب المراحل التعليمية، وتنتهي بتحدٍّ نهائي وشهادة إتمام.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8ff,#0b1630);--card:light-dark(#fff,#13234a);--ink:light-dark(#10213f,#eaf1ff);--mut:light-dark(#4d5f80,#a9b8d8);--blue:#2f6db5;--deep:light-dark(#173d75,#0f2a55);--yel:#ffd23f;--ok:#14915a;--bad:#d8394a;--line:light-dark(#d6e2f5,#253a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border:0;min-height:44px;border-radius:14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+pre{direction:ltr;text-align:left;font:600 15px/1.5 "JetBrains Mono",monospace;background:#0e1b36;color:#e8f0ff;padding:12px 14px;border-radius:12px;overflow-x:auto;margin:12px 0 0}
+.m{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:isolate;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:18px 0 22px}
+header .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(30px,7vw,44px)}
+header p{margin:2px 0 0;color:#c9dbff;font-size:15px}
+.tot{background:var(--yel);color:#3a2a00;font-weight:700;border-radius:999px;padding:6px 14px;white-space:nowrap}
+</style>
+<header><div class="wrap">
+  <div><h1>رحلة بايثون</h1><p>مراجعة الوحدة الثالثة: البرمجة مع بايثون — الصف الثاني المتوسط</p></div>
+  <div class="tot" id="tot">★ 0</div>
+</div></header>
+
+<style>
+#start .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:22px 0}
+#start h2{font-size:28px;margin-bottom:6px}
+#start input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:12px 0}
+.go{background:var(--blue);color:#fff;font-weight:700;padding:10px 22px;font-size:17px}
+.go:hover{filter:brightness(1.1)}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);padding:8px 18px;font-weight:600}
+.rules{margin:10px 0 0;padding-inline-start:20px;color:var(--mut)}
+</style>
+<main class="wrap">
+<section id="start" hidden>
+  <div class="box">
+    <h2>أهلًا بكِ في رحلة بايثون</h2>
+    <p>ثماني مراحل تمرّين فيها على كل دروس الوحدة، ثم تحدٍّ نهائي وشهادة باسمكِ.</p>
+    <ul class="rules">
+      <li>تبدأ كل مرحلة ببطاقة تذكير قصيرة، ثم أسئلة.</li>
+      <li>تُفتح المرحلة التالية إذا أجبتِ عن 60٪ من الأسئلة إجابة صحيحة.</li>
+      <li>بعد كل إجابة يظهر لكِ الشرح، فاقرئيه حتى لو أصبتِ.</li>
+    </ul>
+    <label for="nm"><b>اكتبي اسمكِ ليظهر على الشهادة:</b></label>
+    <input id="nm" maxlength="40" autocomplete="off" placeholder="الاسم الثلاثي">
+    <button class="go" id="begin">ابدئي الرحلة</button>
+  </div>
+</section>
+
+<style>
+#map h2{font-size:24px;margin:22px 0 4px}
+#map .hi{color:var(--mut);margin:0 0 16px}
+.path{position:relative;display:grid;gap:14px;padding:6px 0 30px}
+.path::before{content:"";position:absolute;inset-block:20px;inset-inline-start:37px;border-inline-start:5px dotted var(--line)}
+.st{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:12px 14px;border-radius:18px}
+.st:nth-child(even){margin-inline-start:22px;width:calc(100% - 22px)}
+.st .n{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:800 22px "Baloo Bhaijaan 2",sans-serif;background:var(--blue);color:#fff;box-shadow:0 4px 0 #1b4a85}
+.st b{display:block;font-size:17px}
+.st small{color:var(--mut);font-size:14px}
+.st .s{margin-inline-start:auto;color:var(--yel);font-size:20px;letter-spacing:2px;white-space:nowrap;-webkit-text-stroke:.6px #b78a00}
+.e{color:var(--line);-webkit-text-stroke:0}
+.st.done .n{background:var(--ok);box-shadow:0 4px 0 #0b6b40}
+.st.lock{opacity:.55;cursor:not-allowed}
+.st.lock .n{background:#8795ad;box-shadow:0 4px 0 #66738a}
+.st.fin .n{background:var(--yel);color:#3a2a00;box-shadow:0 4px 0 #c79c00}
+.st:not(.lock):hover{border-color:var(--blue)}
+.reset{margin:0 0 30px}
+</style>
+<section id="map" hidden>
+  <h2 id="hello"></h2>
+  <p class="hi">اختاري المرحلة المفتوحة التالية. يمكنكِ إعادة أي مرحلة لرفع نجومكِ.</p>
+  <div class="path" id="path"></div>
+  <button class="ghost reset" id="reset">البدء من جديد</button>
+</section>
+
+<style>
+#play{padding:18px 0 40px}
+.top{display:flex;align-items:center;gap:10px}
+.top .bar{flex:1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.top .bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.x{background:transparent;color:var(--mut);font-size:15px;padding:0 6px;min-height:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:14px}
+.tag{display:inline-block;background:var(--deep);color:#fff;font-size:13px;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.q{font-size:19px;font-weight:700;margin:0}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:10px;text-align:start;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:10px 14px;font-size:16px;font-weight:600}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-size:14px}
+.opt:not([disabled]):hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.opt[disabled]{cursor:default}
+.tf{grid-template-columns:1fr 1fr}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:600}
+.fb.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));border:2px solid var(--ok)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 13%,var(--card));border:2px solid var(--bad)}
+.fb b{display:block;font-size:17px}
+.next{margin-top:14px;width:100%}
+.learn h3{font-size:26px;margin-bottom:6px}
+.learn ul{margin:8px 0 0;padding-inline-start:20px}
+.learn li{margin:6px 0}
+.res{text-align:center}
+.res .big{font-size:54px;color:var(--yel);letter-spacing:6px;-webkit-text-stroke:1px #b78a00}
+.res h3{font-size:28px}
+.res .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.miss{text-align:start;margin-top:18px}
+.miss div{border-top:1px solid var(--line);padding:10px 0}
+.miss em{font-style:normal;color:var(--ok);font-weight:700}
+</style>
+<section id="play" hidden>
+  <div class="top"><button class="x" id="quit">✕ الخريطة</button><div class="bar"><i id="prog"></i></div><span id="cnt"></span></div>
+  <div id="stage"></div>
+</section>
+
+<style>
+.cert{background:#fffdf3;color:#1d2a44;border:10px double var(--yel);border-radius:22px;padding:30px 20px;text-align:center;margin:22px 0}
+.cert h2{font-size:clamp(30px,7vw,42px);color:#173d75}
+.cert .who{font:800 clamp(28px,7vw,40px) "Baloo Bhaijaan 2",sans-serif;color:#2f6db5;margin:12px 0}
+.cert p{margin:6px 0;font-size:17px}
+.cert .st2{font-size:34px;color:#e0a800;letter-spacing:4px}
+.cert small{color:#5a6680}
+</style>
+<section id="certS" hidden>
+  <div class="cert">
+    <h2>شهادة إتمام رحلة بايثون</h2>
+    <p>تشهد مادة المهارات الرقمية بأن الطالبة</p>
+    <div class="who" id="cName"></div>
+    <p>أتمّت مراجعة الوحدة الثالثة: البرمجة مع بايثون، واجتازت التحدي النهائي.</p>
+    <div class="st2" id="cStars"></div>
+    <small id="cDate"></small>
+  </div>
+  <p style="text-align:center;color:var(--mut)">التقطي صورة لهذه الشهادة وأرسليها لمعلمتكِ.</p>
+  <div style="text-align:center;margin-bottom:30px"><button class="go" id="back">العودة إلى الخريطة</button></div>
+</section>
+</main>
+
+<script>
+{
+const C = s => `<pre>${s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`;
+const M = s => `<span class="m">${s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`;
+// t: 'tf' => a: true/false ; else a: index of correct option
+const STAGES = [
+ {t:"المعاملات الشرطية", d:"باي تشارم والمقارنة بين القيم",
+  learn:[`باي تشارم (PyCharm) بيئة تطوير متكاملة للبرمجة بلغة بايثون، تعمل على ويندوز ولينكس وماك أو إس.`,
+   `المعاملات الشرطية تقارن بين قيمتين، والنتيجة دائمًا ${M("True")} أو ${M("False")}.`,
+   `${M("==")} يساوي، ${M(">")} أكبر من، ${M("<")} أصغر من، ${M(">=")} أكبر من أو يساوي، ${M("<=")} أصغر من أو يساوي، ${M("!=")} لا يساوي.`,
+   `${M("=")} معامل الإسناد يغيّر قيمة المتغير، أما ${M("==")} فيقارن فقط.`],
+  qs:[
+   {t:'tf',q:"باي تشارم (PyCharm) بيئة تطوير تساعد على البرمجة بلغة بايثون.",a:true,e:"صحيح، وهي بيئة متكاملة تعمل على أكثر من نظام تشغيل."},
+   {q:"المعامل الذي يعني (يساوي) في بايثون هو:",o:[M("="),M("=="),M("!="),M(">=")],a:1,e:`${M("==")} للمقارنة بالتساوي، أما ${M("=")} فللإسناد.`},
+   {q:`المعامل ${M("!=")} معناه:`,o:["أكبر من","يساوي","لا يساوي","أصغر من"],a:2,e:`${M("!=")} يعني لا يساوي.`},
+   {t:'tf',q:`المعامل ${M(">")} يعني أصغر من.`,a:false,e:`${M(">")} يعني أكبر من، و${M("<")} يعني أصغر من.`},
+   {t:'tf',q:`يُستخدم المعامل ${M("=")} لإسناد قيمة إلى المتغير.`,a:true,e:`صحيح، مثل ${M("x=5")}.`},
+   {q:"نتيجة المقارنة بين قيمتين في بايثون تكون:",o:[`${M("True")} أو ${M("False")}`,"رقمًا","نصًّا","لا شيء"],a:0,e:"المقارنة تعطي قيمة منطقية: صواب أو خطأ."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("x=5\ny=6\nprint(x<y)"),o:[M("False"),M("5"),M("True"),M("6")],a:2,e:"5 أصغر من 6، إذن النتيجة True."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("x=5\ny=6\nz=x==y\nprint(z)"),o:[M("True"),M("False"),M("5"),M("11")],a:1,e:"5 لا تساوي 6، إذن النتيجة False."},
+   {q:`المعامل ${M(">=")} معناه:`,o:["أصغر من أو يساوي","أكبر من أو يساوي","لا يساوي","يساوي"],a:1,e:`${M(">=")} أكبر من أو يساوي.`}
+  ]},
+ {t:"المعاملات المنطقية", d:"and و or و not وجدول الحقيقة",
+  learn:[`${M("and")}: النتيجة True إذا كانت <b>كلتا</b> العبارتين صحيحتين.`,
+   `${M("or")}: النتيجة True إذا كانت <b>إحدى</b> العبارات صحيحة.`,
+   `${M("not")}: تعكس النتيجة؛ تجعل الصواب خطأً والخطأ صوابًا.`,
+   `جدول الحقيقة يعرض كل المدخلات الممكنة ومخرجاتها. وترتيب التنفيذ: ${M("not")} ثم ${M("and")} ثم ${M("or")}.`],
+  qs:[
+   {t:'tf',q:`المعامل ${M("and")} يعيد صوابًا (True) إذا كانت كلتا العبارتين صحيحتين.`,a:true,e:"صحيح، ويكفي أن تكون إحداهما خطأ لتصبح النتيجة False."},
+   {q:`المعامل ${M("or")} يعيد True إذا كانت:`,o:["كل العبارات خاطئة","إحدى العبارات صحيحة","العبارة الأولى خاطئة فقط","لا شيء مما سبق"],a:1,e:"يكفي أن تكون عبارة واحدة صحيحة."},
+   {q:`نتيجة ${M("not True")} هي:`,o:[M("True"),M("False"),M("0"),"رسالة خطأ"],a:1,e:"not تعكس القيمة."},
+   {q:`نتيجة ${M("True and False")} هي:`,o:[M("True"),M("False")],a:1,e:"and تحتاج أن تكون العبارتان صحيحتين."},
+   {q:`نتيجة ${M("False or True")} هي:`,o:[M("False"),M("True")],a:1,e:"or يكفيها عبارة صحيحة واحدة."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("x=5\ny=6\nk=x<10 and y<8\nprint(k)"),o:[M("True"),M("False"),M("10"),M("8")],a:0,e:"5<10 صحيح و6<8 صحيح، فالنتيجة True."},
+   {q:"أيّ المعاملات المنطقية يُنفَّذ أولًا؟",o:[M("or"),M("and"),M("not")],a:2,e:"الترتيب: not ثم and ثم or."},
+   {t:'tf',q:"جدول الحقيقة يعرض جميع المدخلات الممكنة للمتغير ومخرجاتها وفقًا للمعامل المنطقي.",a:true,e:"هذا هو تعريف جدول الحقيقة."}
+  ]},
+ {t:"الجمل الشرطية", d:"if و else و elif والمسافة البادئة",
+  learn:[`${M("if")}: إذا تحقق الشرط تُنفَّذ العبارة التي تتبعها.`,
+   `${M("if...else")}: إذا تحقق الشرط تُنفَّذ عبارة if، وإن لم يتحقق تُنفَّذ عبارة else.`,
+   `${M("if...elif...else")}: عدة شروط تُفحص واحدًا تلو الآخر، وإذا لم يتحقق أيٌّ منها تُنفَّذ else.`,
+   `في نهاية سطر الشرط نضع نقطتين ${M(":")}، والعبارات التابعة له تُكتب بمسافة بادئة، وإلا ظهرت رسالة خطأ.`],
+  qs:[
+   {q:"الجملة الشرطية التي تنفّذ عبارة إذا تحقق الشرط، وعبارة أخرى إذا لم يتحقق هي:",o:[M("for"),M("print"),M("range"),M("if...else")],a:3,e:"if...else لها مساران: تحقق الشرط وعدم تحققه."},
+   {q:"نضع في نهاية سطر جملة if:",o:["فاصلة (,)","نقطتين (:)","قوسين ()","علامة (=)"],a:1,e:"النقطتان تعلنان بداية العبارات التابعة للشرط."},
+   {t:'tf',q:"المسافة البادئة غير مهمة في لغة بايثون.",a:false,e:"بل مهمة جدًّا؛ بدونها تظهر رسالة خطأ."},
+   {q:"الجملة التي تحتوي على أكثر من شرط تُفحص واحدًا تلو الآخر هي:",o:[M("if"),M("if...else"),M("if...elif...else"),M("print")],a:2,e:"elif تضيف شروطًا جديدة."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C('grade=17\nif grade>=10:\n    print("ناجح")'),o:["ناجح","راسب","لا يُطبع شيء",M("17")],a:0,e:"17 أكبر من 10، فتحقق الشرط."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C('grade=7\nif grade>=10:\n    print("ناجح")\nelse:\n    print("تحتاج إلى المحاولة أكثر")'),o:["ناجح","تحتاج إلى المحاولة أكثر","ناجح ثم تحتاج إلى المحاولة أكثر","لا يُطبع شيء"],a:1,e:"7 ليست أكبر من أو تساوي 10، فتُنفَّذ else."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C('grade=12\nif grade>=15:\n    print("ممتاز")\nelif grade>=10:\n    print("جيد جدًا")\nelse:\n    print("تحتاج إلى المحاولة أكثر")'),o:["ممتاز","جيد جدًا","تحتاج إلى المحاولة أكثر","ممتاز ثم جيد جدًا"],a:1,e:"الشرط الأول لم يتحقق، والثاني تحقق (12 ≥ 10)."},
+   {t:'tf',q:"جملة if المتداخلة هي جملة if موجودة داخل جملة if أخرى.",a:true,e:"صحيح، وتحدد المسافة البادئة الشرط الذي تنتمي إليه."}
+  ]},
+ {t:"حلقة for", d:"التكرار ودالة النطاق range",
+  learn:[`تدعم بايثون نوعين من الحلقات: ${M("for")} و${M("while")}.`,
+   `${M("for")} تكرر الأوامر عددًا محددًا من المرات باستخدام ${M("range()")}.`,
+   `${M("range(5)")} تعطي 0 1 2 3 4 — يبدأ العد من 0 ويتوقف قبل الرقم 5.`,
+   `${M("range(2,5)")} تبدأ من 2 وتنتهي عند 4. و${M("range(1,5,2)")} تزيد بمقدار 2 (الخطوة) فتعطي 1 3.`,
+   `المتغير الذي يحسب التكرار يُسمّى العدّاد (counter).`],
+  qs:[
+   {q:"نوعا الحلقات في بايثون هما:",o:[`${M("for")} و ${M("while")}`,`${M("if")} و ${M("else")}`,`${M("and")} و ${M("or")}`,`${M("not")} و ${M("print")}`],a:0,e:"الحلقتان هما for وwhile."},
+   {t:'tf',q:"تُستخدم حلقة for لتكرار الأوامر عددًا محددًا من المرات.",a:true,e:"صحيح، وعدد التكرارات يحدده range."},
+   {q:"الأمر الذي يُستخدم مع حلقة for لتحديد عدد التكرارات هو:",o:[M("print()"),M("input()"),M("range()"),M("int()")],a:2,e:"range تحدد عدد مرات التنفيذ."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟ (كل قيمة في سطر)"+C("for i in range(5):\n    print(i)"),o:[M("1 2 3 4 5"),M("0 1 2 3 4"),M("0 1 2 3 4 5"),M("5")],a:1,e:"يبدأ من 0 ويتوقف قبل 5."},
+   {t:'tf',q:`${M("range(5)")} تُنتج الأرقام من 0 إلى 5 بما فيها الرقم 5.`,a:false,e:"الرقم 5 غير مُدرج؛ آخر رقم هو 4."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟ (كل قيمة في سطر)"+C("for i in range(2,5):\n    print(i)"),o:[M("2 3 4 5"),M("2 3 4"),M("3 4 5"),M("2 5")],a:1,e:"يبدأ من 2 ويتوقف قبل 5."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟ (كل قيمة في سطر)"+C("for i in range(1,5,2):\n    print(i)"),o:[M("1 2 3 4"),M("1 3"),M("1 3 5"),M("2 4")],a:1,e:"يبدأ من 1 ويزيد بمقدار 2، ويتوقف قبل 5."},
+   {q:"كم مرة تُطبع كلمة (مرحبا)؟"+C('for i in range(3):\n    print("مرحبا")'),o:["مرة واحدة","مرتان","3 مرات","4 مرات"],a:2,e:"range(3) تعطي 3 تكرارات: 0 و1 و2."},
+   {q:"المتغير الذي يحسب التكرار في الحلقة يُسمّى:",o:["الشرط","العدّاد (counter)","النطاق","الخطوة"],a:1,e:"مثل i في for i in range(5)."}
+  ]},
+ {t:"حلقة while", d:"الشرط والحلقة اللانهائية وbreak",
+  learn:[`${M("while")} تُستخدم عندما <b>لا يكون</b> عدد التكرارات معروفًا مسبقًا؛ تتكرر ما دام الشرط صحيحًا.`,
+   `إذا كان الشرط خطأً من البداية فلن تُنفَّذ الحلقة أبدًا.`,
+   `الحلقة اللانهائية: شرطها لا يصبح خطأً أبدًا فلا تتوقف، لذا يجب أن تغيّر الأوامر داخلها الشرط.`,
+   `${M("break")} تُنهي الحلقة قبل أن يصبح شرطها خطأً، وتعمل في ${M("while")} و${M("for")}.`],
+  qs:[
+   {q:"تُستخدم حلقة while عندما:",o:["يكون عدد التكرارات معروفًا","لا يكون عدد التكرارات معروفًا مسبقًا","نريد مقارنة قيمتين فقط","نريد تعريف دالة"],a:1,e:"تتكرر حتى يصبح شرطها خطأً."},
+   {q:"الحلقة التي لا تنتهي أبدًا لأن شرطها لا يصبح خطأً تُسمّى:",o:["حلقة متداخلة","حلقة لا نهائية","حلقة for","جملة if"],a:1,e:"infinite loop."},
+   {t:'tf',q:"الحلقة اللانهائية هي حلقة تتوقف بعد تكرار واحد فقط.",a:false,e:"بل هي حلقة لا تتوقف أبدًا."},
+   {q:"العبارة التي تُستخدم لإيقاف الحلقة هي:",o:[M("else"),M("print"),M("if"),M("break")],a:3,e:"break تنهي الحلقة وتنقل البرنامج للسطر بعدها."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟ (كل قيمة في سطر)"+C("x=10\nwhile x>7:\n    print(x)\n    x=x-1"),o:[M("10 9 8 7"),M("10 9 8"),M("7 8 9"),"حلقة لا نهائية"],a:1,e:"عندما تصبح x = 7 يصبح الشرط خطأً فتتوقف."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟ (كل قيمة في سطر)"+C("x=1\nwhile x<4:\n    print(x)\n    x=x+1"),o:[M("1 2 3"),M("1 2 3 4"),M("0 1 2 3"),M("4")],a:0,e:"تتوقف عندما تصبح x = 4."},
+   {t:'tf',q:`يمكن استخدام ${M("break")} في حلقة while وفي حلقة for.`,a:true,e:"صحيح، تعمل في النوعين."},
+   {t:'tf',q:"إذا كان شرط حلقة while خطأً من البداية فلن تُنفَّذ الحلقة أبدًا.",a:true,e:"صحيح، تُفحص الحالة قبل كل تكرار."}
+  ]},
+ {t:"الحلقات المتداخلة", d:"حلقة داخل حلقة وأنماط الطباعة",
+  learn:[`الحلقات المتداخلة: وضع حلقة داخل حلقة (التداخل Nesting)، ويمكن إدخال أي نوع داخل الآخر، وأكثرها شيوعًا ${M("for")}.`,
+   `الحلقة الداخلية يجب أن تكتمل أولًا، وتنفّذ جميع تكراراتها لكل تكرار من الحلقة الخارجية.`,
+   `لا يمكن استخدام نفس المتغير عدّادًا للحلقتين.`,
+   `في أنماط الطباعة: الحلقة <b>الخارجية</b> تحدد عدد السطور، و<b>الداخلية</b> تحدد عدد الأعمدة.`],
+  qs:[
+   {q:"وضع حلقة داخل حلقة أخرى يُسمّى:",o:["الحلقات المتداخلة","الحلقة اللانهائية","الجملة الشرطية","المسافة البادئة"],a:0,e:"ويُسمّى هذا الإجراء التداخل (Nesting)."},
+   {t:'tf',q:"في الحلقات المتداخلة يمكن استخدام نفس المتغير عدّادًا للحلقتين.",a:false,e:"لا يمكن؛ لكل حلقة عدّادها."},
+   {t:'tf',q:"في الحلقات المتداخلة يجب أن تكتمل الحلقة الداخلية أولًا.",a:true,e:"صحيح، ثم تنتقل الخارجية للتكرار التالي."},
+   {t:'tf',q:"في أنماط الطباعة تحدد الحلقة الخارجية عدد السطور.",a:true,e:"صحيح، والداخلية تحدد الأعمدة."},
+   {q:"في أنماط الطباعة، الحلقة الداخلية تحدد:",o:["عدد السطور","عدد الأعمدة","نوع الحلقة","اسم المتغير"],a:1,e:"الداخلية = الأعمدة."},
+   {q:"كم مرة تُطبع النجمة؟"+C('for i in range(2):\n    for j in range(3):\n        print("*")'),o:["مرتان","3 مرات","5 مرات","6 مرات"],a:3,e:"الخارجية مرتان × الداخلية 3 مرات = 6."},
+   {t:'tf',q:"يمكن وضع حلقة for داخل حلقة while.",a:true,e:"يمكن إدخال أي نوع من الحلقات داخل الآخر."},
+   {q:"أكثر الحلقات المتداخلة شيوعًا هي حلقات:",o:[M("while"),M("for"),M("if"),M("break")],a:1,e:"تُعد حلقات for المتداخلة الأكثر شيوعًا."}
+  ]},
+ {t:"الدوال", d:"def والمعاملات والوسائط والمتغيرات",
+  learn:[`الدالة مجموعة أوامر مجمّعة تحت اسم واحد، وتُستدعى عند الحاجة. ومن الدوال الجاهزة ${M("print()")} و${M("range()")} و${M("input()")}.`,
+   `نعرّف الدالة بالأمر ${M("def")} ثم اسمها، وفي نهاية رأس الدالة نقطتان ${M(":")}، ومحتواها بمسافة بادئة.`,
+   `للاستدعاء نكتب اسم الدالة متبوعًا بأقواس، مثل ${M("my_function()")}.`,
+   `المعاملات (Parameters): المتغيرات داخل أقواس التعريف. الوسائط (Arguments): القيم التي نمررها عند الاستدعاء.`,
+   `متغيرات داخل الدالة = محلية، تنتهي بانتهاء الدالة. المتغير العام نعرّفه بكلمة ${M("global")}. والوسائط الافتراضية تجعل المعاملات اختيارية.`],
+  qs:[
+   {q:"الكلمة المستخدمة لتعريف دالة جديدة في بايثون هي:",o:[M("def"),M("print"),M("range"),M("while")],a:0,e:"def تخبر الحاسب أنك تريد تعريف دالة."},
+   {q:"الدالة في بايثون هي:",o:["مجموعة أوامر مجمّعة باسم واحد تُستدعى عند الحاجة","نوع من الحلقات","معامل منطقي","ملف إكسل"],a:0,e:"نعرّفها مرة ونستدعيها متى احتجنا."},
+   {t:'tf',q:`يُستخدم الأمر ${M("print()")} لإدخال البيانات من المستخدم.`,a:false,e:`print للطباعة، والإدخال بـ ${M("input()")}.`},
+   {q:"لاستدعاء دالة نكتب:",o:["كلمة def فقط","اسم الدالة متبوعًا بأقواس ()","كلمة import","نقطتين :"],a:1,e:"مثل printMax(3, 4)."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("def add(a, b):\n    print(a+b)\nadd(2, 3)"),o:[M("23"),M("5"),M("a+b"),"لا يُطبع شيء"],a:1,e:"تُجمع القيمتان 2 و3."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C('def printMax(a, b):\n    if a > b:\n        print(a, "هو الأكبر.")\n    elif a == b:\n        print(a, "يساوي", b)\n    else:\n        print(b, "هو الأكبر.")\nprintMax(3, 4)'),o:["3 هو الأكبر.","4 هو الأكبر.","3 يساوي 4","لا يُطبع شيء"],a:1,e:"3 ليست أكبر من 4 ولا تساويها، فتُنفَّذ else."},
+   {q:"المتغيرات داخل أقواس تعريف الدالة مثل (a, b) تُسمّى:",o:["الوسائط","المعاملات (Parameters)","المتغيرات العامة","العدّادات"],a:1,e:"أما القيم (3, 4) عند الاستدعاء فهي الوسائط."},
+   {t:'tf',q:"المتغيرات التي تُعرَّف داخل الدالة تُسمّى متغيرات عامة.",a:false,e:"تُسمّى متغيرات محلية."},
+   {q:"الكلمة التي نضيفها قبل المتغير لنجعله متغيرًا عامًا هي:",o:[M("def"),M("global"),M("return"),M("local")],a:1,e:"global."},
+   {t:'tf',q:"الوسائط الافتراضية تجعل المعاملات اختيارية.",a:true,e:"إذا لم نمرر قيمة تأخذ الدالة القيمة الافتراضية."}
+  ]},
+ {t:"العمل مع إكسل", d:"المكتبات ومكتبة openpyxl",
+  learn:[`المكتبة: حزمة مقاطع برمجية مكتوبة سابقًا، فلا يحتاج المبرمج إلى كتابة الكود من البداية في كل مرة.`,
+   `مكتبة ${M("openpyxl")} نثبّتها ثم نستوردها بالأمر ${M("import openpyxl")}، ونقرأ ونكتب بها ملفات إكسل.`,
+   `ملف إكسل يُسمّى دفتر العمل (workbook) وقد يحتوي أكثر من ورقة.`,
+   `${M("load_workbook()")} تحميل ملف موجود. ${M("sheetnames")} أسماء الأوراق. ${M("max_row")} عدد السطور. ${M("max_column")} عدد الأعمدة. ${M("iter_rows")} قيم الصفوف. ${M("iter_cols")} قيم الأعمدة.`],
+  qs:[
+   {q:"المكتبة في لغات البرمجة هي:",o:["حزمة مقاطع برمجية مكتوبة سابقًا","ملف إكسل","نوع من الحلقات","جملة شرطية"],a:0,e:"توفر على المبرمج كتابة الكود من البداية."},
+   {q:"المكتبة التي تُستخدم في بايثون للتعامل مع ملفات إكسل هي:",o:[M("range"),M("openpyxl"),M("input"),M("print")],a:1,e:"openpyxl."},
+   {q:"الأمر الصحيح لاستيراد مكتبة أوبن بيكسل هو:",o:[M("def openpyxl"),M("import openpyxl"),M("print openpyxl"),M("load openpyxl")],a:1,e:"نستورد المكتبة بالأمر import."},
+   {q:"يُطلق على ملف إكسل اسم:",o:["دفتر العمل (workbook)","الدالة","المكتبة","العدّاد"],a:0,e:"وقد يحتوي على أكثر من ورقة."},
+   {q:"للعمل على ملف إكسل موجود نستخدم:",o:[M("load_workbook()"),M("max_row"),M("sheetnames"),M("range()")],a:0,e:"دالة تحميل دفتر العمل."},
+   {q:"لرؤية أسماء الأوراق داخل دفتر العمل نستخدم:",o:[M("max_column"),M("sheetnames"),M("iter_rows"),M("load_workbook()")],a:1,e:"سمة أسماء أوراق العمل."},
+   {q:"لمعرفة عدد السطور نستخدم:",o:[M("max_row"),M("max_column"),M("iter_cols"),M("sheetnames")],a:0,e:"سمة السطر الأقصى."},
+   {q:"لمعرفة عدد الأعمدة نستخدم:",o:[M("max_row"),M("iter_rows"),M("max_column"),M("print()")],a:2,e:"سمة العمود الأقصى."},
+   {t:'tf',q:`تُستخدم الدالة ${M("iter_cols")} للحصول على جميع القيم لعمود أو أكثر في ورقة العمل.`,a:true,e:`و${M("iter_rows")} للصفوف.`}
+  ]}
+];
+const FINAL = {t:"التحدي النهائي", d:"12 سؤالًا من كل المراحل", final:true,
+  learn:["أسئلة منوّعة من كل المراحل. اجتازي 70٪ منها لتحصلي على شهادتكِ."]};
+
+const KEY='pyjourney-v1';
+let S={name:'',stars:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const show=id=>{for(const s of ['start','map','play','certS'])$(s).hidden=s!==id;window.scrollTo(0,0)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const total=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const starStr=n=>'★'.repeat(n)+`<span class="e">${'★'.repeat(3-n)}</span>`;
+const ALL=[...STAGES,FINAL];
+
+function drawMap(){
+  $('tot').textContent='★ '+total();
+  $('hello').textContent='مرحبًا '+S.name+'، إلى أين اليوم؟';
+  const unlocked=i=>i===0||(S.stars[i-1]||0)>0;
+  $('path').innerHTML=ALL.map((s,i)=>{
+    const st=S.stars[i]||0,lk=!unlocked(i);
+    return `<button class="st${lk?' lock':''}${st?' done':''}${s.final?' fin':''}" data-i="${i}" ${lk?'aria-disabled="true"':''}>
+      <span class="n">${s.final?'★':i+1}</span><span><b>${s.t}</b><small>${lk?'مقفلة — اجتازي المرحلة السابقة':s.d}</small></span>
+      <span class="s">${st?starStr(st):''}</span></button>`}).join('');
+  for(const b of $('path').querySelectorAll('.st'))b.onclick=()=>{const i=+b.dataset.i;if(unlocked(i))openStage(i)};
+}
+
+let cur,qs,qi,right,missed;
+function openStage(i){
+  cur=i;const s=ALL[i];
+  qs=s.final?shuffle(STAGES.flatMap(x=>x.qs)).slice(0,12):shuffle(s.qs);
+  qi=0;right=0;missed=[];
+  show('play');setProg();
+  $('stage').innerHTML=`<div class="card learn"><span class="tag">${s.final?'المرحلة الأخيرة':'المرحلة '+(i+1)}</span><h3>${s.t}</h3>
+    <p style="margin:4px 0 0;color:var(--mut)">بطاقة تذكير قبل الأسئلة:</p><ul>${s.learn.map(l=>`<li>${l}</li>`).join('')}</ul>
+    <button class="go next" id="gq">ابدئي الأسئلة (${qs.length})</button></div>`;
+  $('gq').onclick=ask;
+}
+function setProg(){$('prog').style.width=(qs.length?qi/qs.length*100:0)+'%';$('cnt').textContent=qi+'/'+qs.length}
+function ask(){
+  setProg();
+  const q=qs[qi];
+  let opts;
+  if(q.t==='tf')opts=[{h:'صح',ok:q.a===true},{h:'خطأ',ok:q.a===false}];
+  else opts=shuffle(q.o.map((h,k)=>({h,ok:k===q.a})));
+  const L=['أ','ب','ج','د'];
+  $('stage').innerHTML=`<div class="card"><span class="tag">سؤال ${qi+1} من ${qs.length}</span>
+   <div class="q">${q.q}</div>
+   <div class="opts${q.t==='tf'?' tf':''}">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${q.t==='tf'?'':`<span class="k">${L[k]}</span>`}<span>${o.h}</span></button>`).join('')}</div>
+   <div id="fb"></div></div>`;
+  const bs=[...$('stage').querySelectorAll('.opt')];
+  bs.forEach(b=>b.onclick=()=>{
+    const o=opts[+b.dataset.k];
+    bs.forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+    if(o.ok)right++;else{b.classList.add('bad');missed.push({q:q.q,c:opts.find(x=>x.ok).h})}
+    $('fb').innerHTML=`<div class="fb ${o.ok?'ok':'bad'}"><b>${o.ok?'أحسنتِ، إجابة صحيحة':'ليست صحيحة'}</b>${q.e}</div>
+     <button class="go next" id="nx">${qi+1<qs.length?'السؤال التالي':'عرض النتيجة'}</button>`;
+    $('nx').onclick=()=>{qi++;qi<qs.length?ask():finish()};
+    $('nx').focus();
+  });
+}
+function finish(){
+  setProg();
+  const s=ALL[cur],p=right/qs.length;
+  const pass=s.final?p>=0.7:p>=0.6;
+  const st=!pass?0:p>=0.9?3:p>=0.75?2:1;
+  if(st>(S.stars[cur]||0)){S.stars[cur]=st;save()}
+  $('tot').textContent='★ '+total();
+  const nextBtn=s.final&&pass?`<button class="go" id="cert">استلمي شهادتكِ</button>`:pass&&cur+1<ALL.length?`<button class="go" id="nxt">المرحلة التالية</button>`:'';
+  $('stage').innerHTML=`<div class="card res"><div class="big">${starStr(st)}</div>
+   <h3>${pass?(st===3?'رائع! أتقنتِ هذه المرحلة':'اجتزتِ المرحلة'):'حاولي مرة أخرى'}</h3>
+   <p>أجبتِ عن ${right} من ${qs.length} إجابة صحيحة.${pass?'':` تحتاجين ${s.final?'70٪':'60٪'} على الأقل.`}</p>
+   <div class="btns">${nextBtn}<button class="ghost" id="again">إعادة المرحلة</button><button class="ghost" id="tomap">الخريطة</button></div>
+   ${missed.length?`<div class="miss"><h3 style="font-size:20px">راجعي أخطاءكِ</h3>${missed.map(m=>`<div>${m.q}<br>الإجابة الصحيحة: <em>${m.c}</em></div>`).join('')}</div>`:''}</div>`;
+  $('again').onclick=()=>openStage(cur);
+  $('tomap').onclick=()=>{drawMap();show('map')};
+  if($('nxt'))$('nxt').onclick=()=>openStage(cur+1);
+  if($('cert'))$('cert').onclick=showCert;
+}
+function showCert(){
+  $('cName').textContent=S.name;
+  $('cStars').textContent='★ '+total()+' نجمة';
+  const d=new Date();
+  $('cDate').textContent='التاريخ: '+d.toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'});
+  show('certS');
+}
+$('begin').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();$('nm').placeholder='اكتبي اسمكِ أولًا';return}S.name=n;save();drawMap();show('map')};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('begin').click()});
+$('quit').onclick=()=>{drawMap();show('map')};
+$('back').onclick=()=>{drawMap();show('map')};
+$('reset').onclick=()=>{
+  const b=$('reset');
+  if(b.dataset.c){S={name:'',stars:{}};save();delete b.dataset.c;b.textContent='البدء من جديد';$('tot').textContent='★ 0';$('nm').value='';show('start')}
+  else{b.dataset.c=1;b.textContent='متأكدة؟ اضغطي مرة أخرى لحذف تقدّمكِ'}
+};
+if(S.name){drawMap();show('map')}else show('start');
+}
+</script>
+</body>
+</html>
