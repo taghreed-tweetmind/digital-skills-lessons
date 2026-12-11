@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رحلة بايثون</title>
-<meta name="claude:search" content="لعبة مراجعة تفاعلية بالعربية لوحدة البرمجة مع بايثون للصف الثاني المتوسط. تتنقل الطالبة بين مراحل على خريطة رحلة، تجيب عن أسئلة اختيار من متعدد وصح وخطأ ومخرجات أكواد، وتفتح كل مرحلة بعد اجتياز التي قبلها. تشبه ألعاب المراحل التعليمية، وتنتهي بتحدٍّ نهائي وشهادة إتمام.">
+<meta name="claude:search" content="لعبة مراجعة تفاعلية بالعربية لوحدة البرمجة مع بايثون للصف الثاني المتوسط. يختار المستخدم في الأعلى طالب أو طالبة لتأتي النصوص بصيغته، ثم يتنقل بين مراحل على خريطة رحلة، تجيب عن أسئلة اختيار من متعدد وصح وخطأ ومخرجات أكواد، وتفتح كل مرحلة بعد اجتياز التي قبلها. تشبه ألعاب المراحل التعليمية، وتنتهي بتحدٍّ نهائي وشهادة إتمام.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -29,11 +29,15 @@ header{background:var(--deep);color:#fff;padding:18px 0 22px}
 header .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
 header h1{font-size:clamp(30px,7vw,44px)}
 header p{margin:2px 0 0;color:#c9dbff;font-size:15px}
+.hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gsel{display:flex;background:#0b2a52;border:2px solid #4f7bc0;border-radius:999px;padding:3px}
+.gsel button{min-height:40px;padding:0 18px;border-radius:999px;background:transparent;color:#c9dbff;font-weight:700}
+.gsel button[aria-pressed=true]{background:var(--yel);color:#3a2a00}
 .tot{background:var(--yel);color:#3a2a00;font-weight:700;border-radius:999px;padding:6px 14px;white-space:nowrap}
 </style>
 <header><div class="wrap">
   <div><h1>رحلة بايثون</h1><p>مراجعة الوحدة الثالثة: البرمجة مع بايثون — الصف الثاني المتوسط</p></div>
-  <div class="tot" id="tot">★ 0</div>
+  <div class="hr"><div class="gsel" role="group" aria-label="اختر: طالب أو طالبة"><button data-g="f">طالبة</button><button data-g="m">طالب</button></div><div class="tot" id="tot">★ 0</div></div>
 </div></header>
 
 <style>
@@ -43,21 +47,23 @@ header p{margin:2px 0 0;color:#c9dbff;font-size:15px}
 .go{background:var(--blue);color:#fff;font-weight:700;padding:10px 22px;font-size:17px}
 .go:hover{filter:brightness(1.1)}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--line);padding:8px 18px;font-weight:600}
+.gh{color:var(--blue);font-weight:600;margin-top:6px}
 .rules{margin:10px 0 0;padding-inline-start:20px;color:var(--mut)}
 </style>
 <main class="wrap">
 <section id="start" hidden>
   <div class="box">
-    <h2>أهلًا بكِ في رحلة بايثون</h2>
-    <p>ثماني مراحل تمرّين فيها على كل دروس الوحدة، ثم تحدٍّ نهائي وشهادة باسمكِ.</p>
+    <h2 data-f="أهلًا بكِ في رحلة بايثون" data-m="أهلًا بكَ في رحلة بايثون"></h2>
+    <p data-f="ثماني مراحل تمرّين فيها على كل دروس الوحدة، ثم تحدٍّ نهائي وشهادة باسمكِ." data-m="ثماني مراحل تمرّ فيها على كل دروس الوحدة، ثم تحدٍّ نهائي وشهادة باسمكَ."></p>
+    <p class="gh" data-f="اختاري من الأعلى: طالبة أو طالب، لتظهر الأسئلة بصيغتكِ." data-m="اختر من الأعلى: طالب أو طالبة، لتظهر الأسئلة بصيغتكَ."></p>
     <ul class="rules">
       <li>تبدأ كل مرحلة ببطاقة تذكير قصيرة، ثم أسئلة.</li>
-      <li>تُفتح المرحلة التالية إذا أجبتِ عن 60٪ من الأسئلة إجابة صحيحة.</li>
-      <li>بعد كل إجابة يظهر لكِ الشرح، فاقرئيه حتى لو أصبتِ.</li>
+      <li data-f="تُفتح المرحلة التالية إذا أجبتِ عن 60٪ من الأسئلة إجابة صحيحة." data-m="تُفتح المرحلة التالية إذا أجبتَ عن 60٪ من الأسئلة إجابة صحيحة."></li>
+      <li data-f="بعد كل إجابة يظهر لكِ الشرح، فاقرئيه حتى لو أصبتِ." data-m="بعد كل إجابة يظهر لكَ الشرح، فاقرأه حتى لو أصبتَ."></li>
     </ul>
-    <label for="nm"><b>اكتبي اسمكِ ليظهر على الشهادة:</b></label>
+    <label for="nm"><b data-f="اكتبي اسمكِ ليظهر على الشهادة:" data-m="اكتب اسمكَ ليظهر على الشهادة:"></b></label>
     <input id="nm" maxlength="40" autocomplete="off" placeholder="الاسم الثلاثي">
-    <button class="go" id="begin">ابدئي الرحلة</button>
+    <button class="go" id="begin" data-f="ابدئي الرحلة" data-m="ابدأ الرحلة"></button>
   </div>
 </section>
 
@@ -82,7 +88,7 @@ header p{margin:2px 0 0;color:#c9dbff;font-size:15px}
 </style>
 <section id="map" hidden>
   <h2 id="hello"></h2>
-  <p class="hi">اختاري المرحلة المفتوحة التالية. يمكنكِ إعادة أي مرحلة لرفع نجومكِ.</p>
+  <p class="hi" data-f="اختاري المرحلة المفتوحة التالية. يمكنكِ إعادة أي مرحلة لرفع نجومكِ." data-m="اختر المرحلة المفتوحة التالية. يمكنكَ إعادة أي مرحلة لرفع نجومكَ."></p>
   <div class="path" id="path"></div>
   <button class="ghost reset" id="reset">البدء من جديد</button>
 </section>
@@ -136,13 +142,13 @@ header p{margin:2px 0 0;color:#c9dbff;font-size:15px}
 <section id="certS" hidden>
   <div class="cert">
     <h2>شهادة إتمام رحلة بايثون</h2>
-    <p>تشهد مادة المهارات الرقمية بأن الطالبة</p>
+    <p data-f="تشهد مادة المهارات الرقمية بأن الطالبة" data-m="تشهد مادة المهارات الرقمية بأن الطالب"></p>
     <div class="who" id="cName"></div>
-    <p>أتمّت مراجعة الوحدة الثالثة: البرمجة مع بايثون، واجتازت التحدي النهائي.</p>
+    <p data-f="أتمّت مراجعة الوحدة الثالثة: البرمجة مع بايثون، واجتازت التحدي النهائي." data-m="أتمّ مراجعة الوحدة الثالثة: البرمجة مع بايثون، واجتاز التحدي النهائي."></p>
     <div class="st2" id="cStars"></div>
     <small id="cDate"></small>
   </div>
-  <p style="text-align:center;color:var(--mut)">التقطي صورة لهذه الشهادة وأرسليها لمعلمتكِ.</p>
+  <p style="text-align:center;color:var(--mut)" data-f="التقطي صورة لهذه الشهادة وأرسليها لمعلمتكِ." data-m="التقط صورة لهذه الشهادة وأرسلها لمعلمكَ."></p>
   <div style="text-align:center;margin-bottom:30px"><button class="go" id="back">العودة إلى الخريطة</button></div>
 </section>
 </main>
@@ -282,10 +288,10 @@ const STAGES = [
   ]}
 ];
 const FINAL = {t:"التحدي النهائي", d:"12 سؤالًا من كل المراحل", final:true,
-  learn:["أسئلة منوّعة من كل المراحل. اجتازي 70٪ منها لتحصلي على شهادتكِ."]};
+  learn:null};
 
 const KEY='pyjourney-v1';
-let S={name:'',stars:{}};
+let S={name:'',stars:{},g:'f'};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -294,6 +300,13 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const total=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
 const starStr=n=>'★'.repeat(n)+`<span class="e">${'★'.repeat(3-n)}</span>`;
 const ALL=[...STAGES,FINAL];
+const G=(f,m)=>S.g==='m'?m:f;
+function applyG(){
+  for(const e of document.querySelectorAll('[data-f]'))e.textContent=G(e.dataset.f,e.dataset.m);
+  for(const b of document.querySelectorAll('.gsel button'))b.setAttribute('aria-pressed',String(b.dataset.g===S.g));
+  document.documentElement.dataset.g=S.g;
+}
+for(const b of document.querySelectorAll('.gsel button'))b.onclick=()=>{S.g=b.dataset.g;save();applyG();if(!$('map').hidden)drawMap()};
 
 function drawMap(){
   $('tot').textContent='★ '+total();
@@ -302,7 +315,7 @@ function drawMap(){
   $('path').innerHTML=ALL.map((s,i)=>{
     const st=S.stars[i]||0,lk=!unlocked(i);
     return `<button class="st${lk?' lock':''}${st?' done':''}${s.final?' fin':''}" data-i="${i}" ${lk?'aria-disabled="true"':''}>
-      <span class="n">${s.final?'★':i+1}</span><span><b>${s.t}</b><small>${lk?'مقفلة — اجتازي المرحلة السابقة':s.d}</small></span>
+      <span class="n">${s.final?'★':i+1}</span><span><b>${s.t}</b><small>${lk?G('مقفلة — اجتازي المرحلة السابقة','مقفلة — اجتز المرحلة السابقة'):s.d}</small></span>
       <span class="s">${st?starStr(st):''}</span></button>`}).join('');
   for(const b of $('path').querySelectorAll('.st'))b.onclick=()=>{const i=+b.dataset.i;if(unlocked(i))openStage(i)};
 }
@@ -314,8 +327,8 @@ function openStage(i){
   qi=0;right=0;missed=[];
   show('play');setProg();
   $('stage').innerHTML=`<div class="card learn"><span class="tag">${s.final?'المرحلة الأخيرة':'المرحلة '+(i+1)}</span><h3>${s.t}</h3>
-    <p style="margin:4px 0 0;color:var(--mut)">بطاقة تذكير قبل الأسئلة:</p><ul>${s.learn.map(l=>`<li>${l}</li>`).join('')}</ul>
-    <button class="go next" id="gq">ابدئي الأسئلة (${qs.length})</button></div>`;
+    <p style="margin:4px 0 0;color:var(--mut)">بطاقة تذكير قبل الأسئلة:</p><ul>${(s.learn||[G('أسئلة منوّعة من كل المراحل. اجتازي 70٪ منها لتحصلي على شهادتكِ.','أسئلة منوّعة من كل المراحل. اجتز 70٪ منها لتحصل على شهادتكَ.')]).map(l=>`<li>${l}</li>`).join('')}</ul>
+    <button class="go next" id="gq">${G('ابدئي','ابدأ')} الأسئلة (${qs.length})</button></div>`;
   $('gq').onclick=ask;
 }
 function setProg(){$('prog').style.width=(qs.length?qi/qs.length*100:0)+'%';$('cnt').textContent=qi+'/'+qs.length}
@@ -335,7 +348,7 @@ function ask(){
     const o=opts[+b.dataset.k];
     bs.forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
     if(o.ok)right++;else{b.classList.add('bad');missed.push({q:q.q,c:opts.find(x=>x.ok).h})}
-    $('fb').innerHTML=`<div class="fb ${o.ok?'ok':'bad'}"><b>${o.ok?'أحسنتِ، إجابة صحيحة':'ليست صحيحة'}</b>${q.e}</div>
+    $('fb').innerHTML=`<div class="fb ${o.ok?'ok':'bad'}"><b>${o.ok?G('أحسنتِ، إجابة صحيحة','أحسنتَ، إجابة صحيحة'):'ليست صحيحة'}</b>${q.e}</div>
      <button class="go next" id="nx">${qi+1<qs.length?'السؤال التالي':'عرض النتيجة'}</button>`;
     $('nx').onclick=()=>{qi++;qi<qs.length?ask():finish()};
     $('nx').focus();
@@ -348,12 +361,12 @@ function finish(){
   const st=!pass?0:p>=0.9?3:p>=0.75?2:1;
   if(st>(S.stars[cur]||0)){S.stars[cur]=st;save()}
   $('tot').textContent='★ '+total();
-  const nextBtn=s.final&&pass?`<button class="go" id="cert">استلمي شهادتكِ</button>`:pass&&cur+1<ALL.length?`<button class="go" id="nxt">المرحلة التالية</button>`:'';
+  const nextBtn=s.final&&pass?`<button class="go" id="cert">${G('استلمي شهادتكِ','استلم شهادتكَ')}</button>`:pass&&cur+1<ALL.length?`<button class="go" id="nxt">المرحلة التالية</button>`:'';
   $('stage').innerHTML=`<div class="card res"><div class="big">${starStr(st)}</div>
-   <h3>${pass?(st===3?'رائع! أتقنتِ هذه المرحلة':'اجتزتِ المرحلة'):'حاولي مرة أخرى'}</h3>
-   <p>أجبتِ عن ${right} من ${qs.length} إجابة صحيحة.${pass?'':` تحتاجين ${s.final?'70٪':'60٪'} على الأقل.`}</p>
+   <h3>${pass?(st===3?G('رائع! أتقنتِ هذه المرحلة','رائع! أتقنتَ هذه المرحلة'):G('اجتزتِ المرحلة','اجتزتَ المرحلة')):G('حاولي مرة أخرى','حاول مرة أخرى')}</h3>
+   <p>${G('أجبتِ','أجبتَ')} عن ${right} من ${qs.length} إجابة صحيحة.${pass?'':` ${G('تحتاجين','تحتاج')} ${s.final?'70٪':'60٪'} على الأقل.`}</p>
    <div class="btns">${nextBtn}<button class="ghost" id="again">إعادة المرحلة</button><button class="ghost" id="tomap">الخريطة</button></div>
-   ${missed.length?`<div class="miss"><h3 style="font-size:20px">راجعي أخطاءكِ</h3>${missed.map(m=>`<div>${m.q}<br>الإجابة الصحيحة: <em>${m.c}</em></div>`).join('')}</div>`:''}</div>`;
+   ${missed.length?`<div class="miss"><h3 style="font-size:20px">${G('راجعي أخطاءكِ','راجع أخطاءكَ')}</h3>${missed.map(m=>`<div>${m.q}<br>الإجابة الصحيحة: <em>${m.c}</em></div>`).join('')}</div>`:''}</div>`;
   $('again').onclick=()=>openStage(cur);
   $('tomap').onclick=()=>{drawMap();show('map')};
   if($('nxt'))$('nxt').onclick=()=>openStage(cur+1);
@@ -366,15 +379,16 @@ function showCert(){
   $('cDate').textContent='التاريخ: '+d.toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'});
   show('certS');
 }
-$('begin').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();$('nm').placeholder='اكتبي اسمكِ أولًا';return}S.name=n;save();drawMap();show('map')};
+$('begin').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();$('nm').placeholder=G('اكتبي اسمكِ أولًا','اكتب اسمكَ أولًا');return}S.name=n;save();drawMap();show('map')};
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('begin').click()});
 $('quit').onclick=()=>{drawMap();show('map')};
 $('back').onclick=()=>{drawMap();show('map')};
 $('reset').onclick=()=>{
   const b=$('reset');
-  if(b.dataset.c){S={name:'',stars:{}};save();delete b.dataset.c;b.textContent='البدء من جديد';$('tot').textContent='★ 0';$('nm').value='';show('start')}
-  else{b.dataset.c=1;b.textContent='متأكدة؟ اضغطي مرة أخرى لحذف تقدّمكِ'}
+  if(b.dataset.c){S={name:'',stars:{},g:S.g};save();delete b.dataset.c;b.textContent='البدء من جديد';$('tot').textContent='★ 0';$('nm').value='';show('start')}
+  else{b.dataset.c=1;b.textContent=G('متأكدة؟ اضغطي مرة أخرى لحذف تقدّمكِ','متأكد؟ اضغط مرة أخرى لحذف تقدّمكَ')}
 };
+applyG();
 if(S.name){drawMap();show('map')}else show('start');
 }
 </script>
