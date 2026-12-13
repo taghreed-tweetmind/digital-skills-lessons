@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة بايثون — أول متوسط</title>
+<meta name="claude:search" content="لعبة مراجعة تفاعلية بالعربية لوحدة البرمجة مع بايثون للصف الأول المتوسط. يختار المستخدم طالب أو طالبة، ثم يتنقل بين مراحل على خريطة رحلة: البرنامج، الخوارزمية والمخطط الانسيابي، المتغيرات، أنواع البيانات، الإدخال، المعاملات. أسئلة اختيار من متعدد وصح وخطأ ومخرجات أكواد، وتفتح كل مرحلة بعد اجتياز التي قبلها، وتنتهي بتحدٍّ نهائي وشهادة إتمام.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8ff,#0b1630);--card:light-dark(#fff,#13234a);--ink:light-dark(#10213f,#eaf1ff);--mut:light-dark(#4d5f80,#a9b8d8);--blue:#2f6db5;--deep:light-dark(#173d75,#0f2a55);--yel:#ffd23f;--ok:#14915a;--bad:#d8394a;--line:light-dark(#d6e2f5,#253a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border:0;min-height:44px;border-radius:14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+pre{direction:ltr;text-align:left;font:600 15px/1.5 "JetBrains Mono",monospace;background:#0e1b36;color:#e8f0ff;padding:12px 14px;border-radius:12px;overflow-x:auto;margin:12px 0 0}
+.m{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:isolate;font-weight:700}
+.sh{display:inline-block;vertical-align:middle}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:18px 0 22px}
+header .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(30px,7vw,44px)}
+header p{margin:2px 0 0;color:#c9dbff;font-size:15px}
+.hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gsel{display:flex;background:#0b2a52;border:2px solid #4f7bc0;border-radius:999px;padding:3px}
+.gsel button{min-height:40px;padding:0 18px;border-radius:999px;background:transparent;color:#c9dbff;font-weight:700}
+.gsel button[aria-pressed=true]{background:var(--yel);color:#3a2a00}
+.tot{background:var(--yel);color:#3a2a00;font-weight:700;border-radius:999px;padding:6px 14px;white-space:nowrap}
+</style>
+<header><div class="wrap">
+  <div><h1>رحلة بايثون</h1><p>مراجعة الوحدة الرابعة: البرمجة مع بايثون — الصف الأول المتوسط</p></div>
+  <div class="hr"><div class="gsel" role="group" aria-label="اختر: طالب أو طالبة"><button data-g="f">طالبة</button><button data-g="m">طالب</button></div><div class="tot" id="tot">★ 0</div></div>
+</div></header>
+
+<style>
+#start .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:22px 0}
+#start h2{font-size:28px;margin-bottom:6px}
+#start input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:12px 0}
+.go{background:var(--blue);color:#fff;font-weight:700;padding:10px 22px;font-size:17px}
+.go:hover{filter:brightness(1.1)}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);padding:8px 18px;font-weight:600}
+.gh{color:var(--blue);font-weight:600;margin-top:6px}
+.rules{margin:10px 0 0;padding-inline-start:20px;color:var(--mut)}
+</style>
+<main class="wrap">
+<section id="start" hidden>
+  <div class="box">
+    <h2 data-f="أهلًا بكِ في رحلة بايثون" data-m="أهلًا بكَ في رحلة بايثون"></h2>
+    <p data-f="سبع مراحل تمرّين فيها على كل دروس الوحدة، ثم تحدٍّ نهائي وشهادة باسمكِ." data-m="سبع مراحل تمرّ فيها على كل دروس الوحدة، ثم تحدٍّ نهائي وشهادة باسمكَ."></p>
+    <p class="gh" data-f="اختاري من الأعلى: طالبة أو طالب، لتظهر الأسئلة بصيغتكِ." data-m="اختر من الأعلى: طالب أو طالبة، لتظهر الأسئلة بصيغتكَ."></p>
+    <ul class="rules">
+      <li>تبدأ كل مرحلة ببطاقة تذكير قصيرة، ثم أسئلة.</li>
+      <li data-f="تُفتح المرحلة التالية إذا أجبتِ عن 60٪ من الأسئلة إجابة صحيحة." data-m="تُفتح المرحلة التالية إذا أجبتَ عن 60٪ من الأسئلة إجابة صحيحة."></li>
+      <li data-f="بعد كل إجابة يظهر لكِ الشرح، فاقرئيه حتى لو أصبتِ." data-m="بعد كل إجابة يظهر لكَ الشرح، فاقرأه حتى لو أصبتَ."></li>
+    </ul>
+    <label for="nm"><b data-f="اكتبي اسمكِ ليظهر على الشهادة:" data-m="اكتب اسمكَ ليظهر على الشهادة:"></b></label>
+    <input id="nm" maxlength="40" autocomplete="off" placeholder="الاسم الثلاثي">
+    <button class="go" id="begin" data-f="ابدئي الرحلة" data-m="ابدأ الرحلة"></button>
+  </div>
+</section>
+
+<style>
+#map h2{font-size:24px;margin:22px 0 4px}
+#map .hi{color:var(--mut);margin:0 0 16px}
+.path{position:relative;display:grid;gap:14px;padding:6px 0 30px}
+.path::before{content:"";position:absolute;inset-block:20px;inset-inline-start:37px;border-inline-start:5px dotted var(--line)}
+.st{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:12px 14px;border-radius:18px}
+.st:nth-child(even){margin-inline-start:22px;width:calc(100% - 22px)}
+.st .n{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:800 22px "Baloo Bhaijaan 2",sans-serif;background:var(--blue);color:#fff;box-shadow:0 4px 0 #1b4a85}
+.st b{display:block;font-size:17px}
+.st small{color:var(--mut);font-size:14px}
+.st .s{margin-inline-start:auto;color:var(--yel);font-size:20px;letter-spacing:2px;white-space:nowrap;-webkit-text-stroke:.6px #b78a00}
+.e{color:var(--line);-webkit-text-stroke:0}
+.st.done .n{background:var(--ok);box-shadow:0 4px 0 #0b6b40}
+.st.lock{opacity:.55;cursor:not-allowed}
+.st.lock .n{background:#8795ad;box-shadow:0 4px 0 #66738a}
+.st.fin .n{background:var(--yel);color:#3a2a00;box-shadow:0 4px 0 #c79c00}
+.st:not(.lock):hover{border-color:var(--blue)}
+.reset{margin:0 0 30px}
+</style>
+<section id="map" hidden>
+  <h2 id="hello"></h2>
+  <p class="hi" data-f="اختاري المرحلة المفتوحة التالية. يمكنكِ إعادة أي مرحلة لرفع نجومكِ." data-m="اختر المرحلة المفتوحة التالية. يمكنكَ إعادة أي مرحلة لرفع نجومكَ."></p>
+  <div class="path" id="path"></div>
+  <button class="ghost reset" id="reset">البدء من جديد</button>
+</section>
+
+<style>
+#play{padding:18px 0 40px}
+.top{display:flex;align-items:center;gap:10px}
+.top .bar{flex:1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.top .bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.x{background:transparent;color:var(--mut);font-size:15px;padding:0 6px;min-height:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:14px}
+.tag{display:inline-block;background:var(--deep);color:#fff;font-size:13px;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.q{font-size:19px;font-weight:700;margin:0}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:10px;text-align:start;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:10px 14px;font-size:16px;font-weight:600}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-size:14px}
+.opt:not([disabled]):hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.opt[disabled]{cursor:default}
+.tf{grid-template-columns:1fr 1fr}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:600}
+.fb.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));border:2px solid var(--ok)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 13%,var(--card));border:2px solid var(--bad)}
+.fb b{display:block;font-size:17px}
+.next{margin-top:14px;width:100%}
+.learn h3{font-size:26px;margin-bottom:6px}
+.learn ul{margin:8px 0 0;padding-inline-start:20px}
+.learn li{margin:6px 0}
+.res{text-align:center}
+.res .big{font-size:54px;color:var(--yel);letter-spacing:6px;-webkit-text-stroke:1px #b78a00}
+.res h3{font-size:28px}
+.res .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.miss{text-align:start;margin-top:18px}
+.miss div{border-top:1px solid var(--line);padding:10px 0}
+.miss em{font-style:normal;color:var(--ok);font-weight:700}
+</style>
+<section id="play" hidden>
+  <div class="top"><button class="x" id="quit">✕ الخريطة</button><div class="bar"><i id="prog"></i></div><span id="cnt"></span></div>
+  <div id="stage"></div>
+</section>
+
+<style>
+.cert{background:#fffdf3;color:#1d2a44;border:10px double var(--yel);border-radius:22px;padding:30px 20px;text-align:center;margin:22px 0}
+.cert h2{font-size:clamp(30px,7vw,42px);color:#173d75}
+.cert .who{font:800 clamp(28px,7vw,40px) "Baloo Bhaijaan 2",sans-serif;color:#2f6db5;margin:12px 0}
+.cert p{margin:6px 0;font-size:17px}
+.cert .st2{font-size:34px;color:#e0a800;letter-spacing:4px}
+.cert small{color:#5a6680}
+</style>
+<section id="certS" hidden>
+  <div class="cert">
+    <h2>شهادة إتمام رحلة بايثون</h2>
+    <p data-f="تشهد مادة المهارات الرقمية بأن الطالبة" data-m="تشهد مادة المهارات الرقمية بأن الطالب"></p>
+    <div class="who" id="cName"></div>
+    <p data-f="أتمّت مراجعة الوحدة الرابعة: البرمجة مع بايثون، واجتازت التحدي النهائي." data-m="أتمّ مراجعة الوحدة الرابعة: البرمجة مع بايثون، واجتاز التحدي النهائي."></p>
+    <div class="st2" id="cStars"></div>
+    <small id="cDate"></small>
+  </div>
+  <p style="text-align:center;color:var(--mut)" data-f="التقطي صورة لهذه الشهادة وأرسليها لمعلمتكِ." data-m="التقط صورة لهذه الشهادة وأرسلها لمعلمكَ."></p>
+  <div style="text-align:center;margin-bottom:30px"><button class="go" id="back">العودة إلى الخريطة</button></div>
+</section>
+</main>
+
+<script>
+{
+const C = s => `<pre>${s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`;
+const M = s => `<span class="m">${s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`;
+const svg = b => `<svg class="sh" width="74" height="40" viewBox="0 0 74 40" aria-hidden="true">${b}</svg>`;
+const SH = {
+ oval: svg('<ellipse cx="37" cy="20" rx="33" ry="16" fill="#9fd88a" stroke="#4d8a3a" stroke-width="2"/>'),
+ para: svg('<polygon points="16,4 70,4 58,36 4,36" fill="#8fb0ee" stroke="#3c63ad" stroke-width="2"/>'),
+ rect: svg('<rect x="6" y="5" width="62" height="30" fill="#f6b38b" stroke="#c27740" stroke-width="2"/>'),
+ dia:  svg('<polygon points="37,2 70,20 37,38 4,20" fill="#f3a08f" stroke="#c35a45" stroke-width="2"/>'),
+ arr:  svg('<line x1="66" y1="20" x2="12" y2="20" stroke="#3c63ad" stroke-width="4"/><polygon points="4,20 16,12 16,28" fill="#3c63ad"/>')
+};
+// t: 'tf' => a: true/false ; else a: index of correct option
+const STAGES = [
+ {t:"ما البرنامج؟", d:"البرنامج والمبرمج ولغة الآلة ومراحل إنشاء البرنامج",
+  learn:[`البرنامج: مجموعة من الأوامر المكتوبة بلغة برمجة معينة لتنفيذ مهمة محددة، والمبرمج هو الشخص الذي يكتبه.`,
+   `الحاسب لا يفهم لغة البشر، وإنما يفهم لغة وحيدة هي <b>لغة الآلة</b>، وتتكون من الرقمين 0 و1 فقط.`,
+   `لغة الآلة صعبة جدًّا، فيستخدم المبرمج لغات عالية المستوى مثل بايثون، ويحوّلها <b>المحوّل أو المترجم</b> إلى لغة الآلة.`,
+   `بايثون لغة عالمية عالية المستوى، سهلة الفهم، مفتوحة المصدر، تناسب المبتدئين. ويعتمد اختيار لغة البرمجة على التطبيق الذي نريد إنشاءه.`,
+   `مراحل إنشاء البرنامج: ① تحديد وفهم المشكلة ② كتابة الخوارزمية ③ رسم المخطط الانسيابي ④ كتابة البرنامج بإحدى لغات البرمجة.`],
+  qs:[
+   {q:"مجموعة من الأوامر المكتوبة بلغة برمجة معينة لتنفيذ مهمة محددة هي:",o:["البرنامج","المتغير","المخطط الانسيابي","لغة الآلة"],a:0,e:"هذا تعريف البرنامج."},
+   {q:"الشخص الذي يقوم بكتابة البرنامج هو:",o:["المستخدم","المبرمج","فنّي الصيانة","المصمم"],a:1,e:"المبرمج هو من يكتب البرنامج."},
+   {t:'tf',q:"يفهم الحاسب لغة البشر مباشرة.",a:false,e:"الحاسب لا يفهم إلا لغة الآلة."},
+   {q:"تتكون لغة الآلة من:",o:["الرقمين 0 و1 فقط","الحروف العربية","الحروف الإنجليزية","الأرقام من 0 إلى 9"],a:0,e:"لغة الآلة أرقام 0 و1 فقط."},
+   {q:"الأداة التي تحوّل البرنامج المكتوب بلغة عالية المستوى إلى لغة الآلة هي:",o:["المحوّل أو المترجم","لوحة المفاتيح","المخطط الانسيابي","المتغير"],a:0,e:"المحوّل (المترجم) يحوّل البرنامج إلى لغة الآلة."},
+   {t:'tf',q:"بايثون لغة برمجة عالية المستوى، سهلة الفهم، ومفتوحة المصدر.",a:true,e:"صحيح، ولذلك تناسب المبتدئين."},
+   {t:'tf',q:"يعتمد اختيار لغة البرمجة على التطبيق الذي نريد إنشاءه.",a:true,e:"صحيح، لكل تطبيق لغة تناسبه."},
+   {q:"المرحلة الأولى من مراحل إنشاء البرنامج هي:",o:["كتابة البرنامج","رسم المخطط الانسيابي","تحديد وفهم المشكلة","كتابة الخوارزمية"],a:2,e:"نبدأ بفهم المشكلة قبل أي خطوة."},
+   {q:"المرحلة التي تأتي بعد كتابة الخوارزمية مباشرة هي:",o:["رسم المخطط الانسيابي","تحديد المشكلة","كتابة البرنامج","تشغيل الحاسب"],a:0,e:"المشكلة ← الخوارزمية ← المخطط الانسيابي ← كتابة البرنامج."},
+   {q:"المرحلة الأخيرة من مراحل إنشاء البرنامج هي:",o:["كتابة الخوارزمية","كتابة البرنامج بإحدى لغات البرمجة","رسم المخطط الانسيابي","تحديد وفهم المشكلة"],a:1,e:"كتابة البرنامج هي المرحلة الرابعة والأخيرة."}
+  ]},
+ {t:"الخوارزمية والمخطط الانسيابي", d:"خطوات الحل وأشكال المخطط",
+  learn:[`<b>الخوارزمية</b>: قائمة من التعليمات يتم اتباعها لحل مشكلة معينة خطوة بخطوة. المدخلات ← الخوارزمية ← المخرجات.`,
+   `<b>المخطط الانسيابي</b>: تمثيل بياني لخطوات الخوارزمية.`,
+   `${SH.oval} البداية والنهاية &nbsp; ${SH.para} الإدخال والإخراج`,
+   `${SH.rect} العمليات &nbsp; ${SH.dia} اتخاذ القرار &nbsp; ${SH.arr} تسلسل الخطوات`,
+   `نصائح: نقطة بداية ونقطة نهاية، وعدم تقاطع خطوط الأسهم، وتضمين جميع الإجراءات.`],
+  qs:[
+   {q:"قائمة من التعليمات يتم اتباعها لحل مشكلة معينة خطوة بخطوة هي:",o:["الخوارزمية","المخطط الانسيابي","البرنامج","المتغير"],a:0,e:"هذا تعريف الخوارزمية."},
+   {q:"التمثيل البياني لخطوات الخوارزمية هو:",o:["لغة الآلة","المخطط الانسيابي","المتغير","المعامل"],a:1,e:"المخطط الانسيابي يرسم الخوارزمية بالأشكال."},
+   {q:"أكملي التسلسل: المدخلات ← ؟ ← المخرجات",o:["الخوارزمية","الطابعة","المتغير","المترجم"],a:0,e:"تعالج الخوارزمية المدخلات لتعطي المخرجات."},
+   {q:"الشكل الذي يدل على البداية والنهاية هو:",o:[SH.oval,SH.rect,SH.dia,SH.para],a:0,e:"الشكل البيضاوي للبداية والنهاية."},
+   {q:"الشكل الذي يدل على الإدخال والإخراج هو:",o:[SH.rect,SH.para,SH.oval,SH.dia],a:1,e:"متوازي الأضلاع للإدخال والإخراج."},
+   {q:`يُستخدم الشكل ${SH.dia} في المخطط الانسيابي لـ:`,o:["اتخاذ القرار","العمليات","الإدخال والإخراج","البداية والنهاية"],a:0,e:"المعيّن للقرار، مثل: هل x رقم موجب؟"},
+   {q:`يُستخدم الشكل ${SH.rect} في المخطط الانسيابي لـ:`,o:["البداية والنهاية","اتخاذ القرار","العمليات","تسلسل الخطوات"],a:2,e:"المستطيل للعمليات، مثل a=5."},
+   {q:`الأمر ${M('print("a")')} يُرسم في المخطط الانسيابي بالشكل:`,o:[SH.para,SH.rect,SH.dia,SH.oval],a:0,e:"الطباعة إخراج، فتُرسم بمتوازي الأضلاع."},
+   {t:'tf',q:"من النصائح عند رسم المخطط الانسيابي أن تتقاطع خطوط الأسهم.",a:false,e:"بل يجب عدم تقاطع خطوط الأسهم."},
+   {t:'tf',q:"يجب أن يحتوي المخطط الانسيابي على نقطة بداية ونقطة نهاية.",a:true,e:"صحيح، وهذه أولى النصائح."}
+  ]},
+ {t:"المتغيرات", d:"تعريفها وأنواعها وشروط تسميتها",
+  learn:[`<b>المتغير</b>: مكان محجوز في ذاكرة الحاسب يُستخدم لتخزين القيم التي تم إدخالها.`,
+   `متغير عددي: ${M("age=12")} — متغير نصي: النص بين علامتي تنصيص ${M('name="سارة"')}.`,
+   `شروط التسمية: يبدأ بحرف أو شرطة سفلية ${M("_")}، ولا يبدأ برقم، ويُكتب بالحروف الإنجليزية والأرقام والشرطة السفلية فقط.`,
+   `حالة الحروف مهمة: ${M("age")} و${M("Age")} و${M("AGE")} ثلاثة متغيرات مختلفة. ويُفضّل أن يدل الاسم على محتواه.`,
+   `الدالة ${M("print()")} تطبع أي نص أو نتيجة على الشاشة.`],
+  qs:[
+   {q:"مكان محجوز في ذاكرة الحاسب يُستخدم لتخزين القيم هو:",o:["المتغير","المعامل","البرنامج","الخوارزمية"],a:0,e:"هذا تعريف المتغير."},
+   {q:"الاسم الذي يُعد اسمًا صحيحًا لمتغير:",o:[M("1w@"),M("234"),M("A/2"),M("Name")],a:3,e:"Name يبدأ بحرف ولا يحتوي رموزًا ممنوعة."},
+   {q:"الاسم الصحيح لمتغير من الآتي:",o:[M("2name"),M("my name"),M("_score"),M("total#")],a:2,e:"يجوز البدء بالشرطة السفلية، ولا يجوز البدء برقم أو استخدام مسافة أو رموز."},
+   {t:'tf',q:"يجوز أن يبدأ اسم المتغير برقم.",a:false,e:"لا يجوز؛ يبدأ بحرف أو شرطة سفلية."},
+   {t:'tf',q:`${M("age")} و${M("Age")} و${M("AGE")} ثلاثة متغيرات مختلفة.`,a:true,e:"حالة الحروف الإنجليزية مهمة في بايثون."},
+   {q:`المتغير ${M('MyVar="محمد"')} نوعه:`,o:["متغير نصي","متغير عددي","ليس متغيرًا"],a:0,e:"القيمة بين علامتي تنصيص فهو نصي."},
+   {q:`المتغير ${M("age=12")} نوعه:`,o:["متغير نصي","متغير عددي","ليس متغيرًا"],a:1,e:"12 عدد، فهو متغير عددي."},
+   {q:`الدالة ${M("print()")} تُستخدم لـ:`,o:["طباعة نص أو نتيجة على الشاشة","إدخال البيانات من المستخدم","حذف المتغير","رسم المخطط الانسيابي"],a:0,e:"print للطباعة على الشاشة."},
+   {q:"ما النص الذي يعرضه المقطع البرمجي الآتي؟"+C('name="محمد"\nprint("اسمي:", name)'),o:["اسمي: محمد","اسمي: name","name","print"],a:0,e:"تُطبع قيمة المتغير name وهي محمد."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("x=20\ny=30\nx=y\ny=x\nTotal=x+y\nprint(Total)"),o:[M("50"),M("60"),M("70")],a:1,e:"x أصبحت 30، ثم y أخذت قيمة x وهي 30، فالمجموع 60."}
+  ]},
+ {t:"أنواع البيانات", d:"int و float و str و bool",
+  learn:[`الفئات الأساسية للبيانات: الأعداد، والنصوص والرموز، والبيانات المنطقية. والأعداد نوعان: صحيحة وحقيقية.`,
+   `الأعداد الصحيحة ${M("int")}: مثل ${M("12")} و${M("-999")}.`,
+   `الأعداد الحقيقية (العشرية) ${M("float")}: مثل ${M("4.5")} و${M("3.0")}.`,
+   `النصوص والرموز ${M("str")}: بين علامتي تنصيص، مثل ${M('"hello"')} و${M('"5"')}.`,
+   `البيانات المنطقية ${M("bool")}: ${M("True")} أو ${M("False")}.`],
+  qs:[
+   {q:`القيمة ${M("12")} من نوع:`,o:[M("int"),M("float"),M("str"),M("bool")],a:0,e:"عدد صحيح بلا كسر عشري."},
+   {q:`القيمة ${M("4.5")} من نوع:`,o:[M("int"),M("float"),M("str"),M("bool")],a:1,e:"عدد حقيقي (عشري)."},
+   {q:`القيمة ${M('"hello"')} من نوع:`,o:[M("int"),M("float"),M("str"),M("bool")],a:2,e:"نص بين علامتي تنصيص."},
+   {q:`القيمة ${M("True")} من نوع:`,o:[M("int"),M("float"),M("str"),M("bool")],a:3,e:"قيمة منطقية."},
+   {q:`القيمة ${M('"5"')} من نوع:`,o:[M("int"),M("float"),M("str"),M("bool")],a:2,e:"لأنها بين علامتي تنصيص فهي نص، لا عدد."},
+   {t:'tf',q:`القيمة ${M("3.0")} عدد صحيح ${M("int")}.`,a:false,e:"وجود الفاصلة العشرية يجعلها float."},
+   {q:"البيانات المنطقية تأخذ إحدى القيمتين:",o:[`${M("True")} أو ${M("False")}`,"أي عدد","أي نص","0 إلى 9"],a:0,e:"صواب أو خطأ."},
+   {q:"الأعداد الحقيقية (العشرية) تُعرَّف في بايثون بـ:",o:[M("int"),M("float"),M("str"),M("bool")],a:1,e:"float number."},
+   {q:`القيمة ${M('"email"')} من نوع:`,o:["integer","float","string"],a:2,e:"نص بين علامتي تنصيص."}
+  ]},
+ {t:"إدخال البيانات", d:"input و int(input()) و float(input())",
+  learn:[`الدالة ${M("input()")}: عند استخدامها يتوقف البرنامج وينتظر أن يُدخل المستخدم البيانات.`,
+   `فائدة استخدام ${M("print()")} مع ${M("input()")}: مساعدة المستخدم على فهم نوع البيانات التي يجب إدخالها.`,
+   `لإجراء عمليات حسابية على أرقام يكتبها المستخدم: ${M("int(input())")} للأعداد الصحيحة، و${M("float(input())")} للأعداد العشرية.`,
+   `لا نترك مسافة في بداية السطر البرمجي دون سبب، وإلا ظهرت رسالة خطأ.`],
+  qs:[
+   {q:"الدالة التي توقف البرنامج حتى يُدخل المستخدم البيانات هي:",o:[M("print()"),M("input()"),M("int()"),M("float()")],a:1,e:"input تنتظر إدخال المستخدم."},
+   {t:'tf',q:`في لغة بايثون توجد دالة ${M("input")} لإدخال البيانات.`,a:true,e:"صحيح."},
+   {t:'tf',q:`من المفيد استخدام دالة الطباعة ${M("print")} مع دالة الإدخال ${M("input")}.`,a:true,e:"لتعرف المستخدم ماذا يُدخل."},
+   {q:`فائدة استخدام ${M("print()")} مع ${M("input()")} هي:`,o:["مساعدة المستخدم على فهم نوع البيانات المطلوب إدخالها","تسريع الحاسب","حذف البيانات","حفظ الملف"],a:0,e:"رسالة توضح للمستخدم المطلوب."},
+   {q:"إذا أردنا أن يكتب المستخدم عددًا صحيحًا لإجراء عملية حسابية نستخدم:",o:[M("int(input())"),M("input()"),M("print()"),M("str(input())")],a:0,e:"int تحوّل المُدخل إلى عدد صحيح."},
+   {q:"لإدخال عدد عشري (حقيقي) نستخدم:",o:[M("int(input())"),M("float(input())"),M("bool(input())"),M("print(input())")],a:1,e:"float للأعداد العشرية."},
+   {q:"الأمر الذي نكتبه لعرض رسالة على الشاشة تطلب من المستخدم كتابة رقمين:",o:[M('input ("اكتب رقمين")'),M('print ("اكتب رقمين")'),"اكتب رقمين"],a:1,e:"عرض رسالة يكون بدالة print."},
+   {q:`الأمر الذي نكتبه لعرض قيم المتغيرين ${M("Num1")} و${M("Num2")}:`,o:[M("print(Num1, Num2)"),M('print("الرقم 1 , الرقم 2")'),M("print(N1, N2)")],a:0,e:"نكتب اسمي المتغيرين كما هما دون علامتي تنصيص."},
+   {q:`الأمر الذي نحتاجه لنطلب من المستخدم إدخال قيمة المتغير ${M("y")}:`,o:[M('int ("أدخل قيمة y: ")'),M('y=int(input("أدخل قيمة y: "))'),M('print("أدخل قيمة y: ",y)')],a:1,e:"نُسند ناتج الإدخال إلى المتغير y."},
+   {t:'tf',q:"عند البدء بكتابة السطر البرمجي في بيئة التطوير لبايثون نترك مسافة في بدايته.",a:false,e:"المسافة في بداية السطر دون سبب تسبب رسالة خطأ."},
+   {q:"أدخل المستخدم 12 ثم 34. ما المخرج؟"+C('a=int(input("أدخل قيمة a: "))\nb=int(input("أدخل قيمة b: "))\ns=a+b\nprint("المجموع:", s)'),o:["المجموع: 46","المجموع: 1234","المجموع: a+b","المجموع: 12"],a:0,e:"حوّلنا المدخلات إلى أعداد بـ int فجُمعت: 12+34=46."}
+  ]},
+ {t:"المعاملات الرياضية", d:"+ - * / ** وترتيب العمليات",
+  learn:[`<b>المعامل</b>: رمز يُستخدم لإجراء عملية محددة على المتغيرات والقيم.`,
+   `الفئات الأربع الأكثر استخدامًا: الرياضية، والإسناد، والشرطية، والمنطقية.`,
+   `${M("+")} الجمع، ${M("-")} الطرح، ${M("*")} الضرب، ${M("/")} القسمة، ${M("**")} الأس. مثال: ${M("2*4")} و${M("x**2")}.`,
+   `ترتيب العمليات: ① الأقواس ② الأس ③ الضرب والقسمة ④ الجمع والطرح.`,
+   `المعادلة ${M("x=a²+2ab+b²")} تُكتب: ${M("x=a**2+2*a*b+b**2")}`],
+  qs:[
+   {q:"رمز يُستخدم لإجراء عملية محددة على المتغيرات والقيم هو:",o:["المعامل","المتغير","البرنامج","المترجم"],a:0,e:"هذا تعريف المعامل."},
+   {q:"معامل الضرب في بايثون هو:",o:[M("x"),M("*"),M("**"),M("/")],a:1,e:"الضرب بالنجمة الواحدة."},
+   {q:"معامل الأس في بايثون هو:",o:[M("^"),M("*"),M("**"),M("//")],a:2,e:"الأس بنجمتين."},
+   {q:"العملية الرياضية 2×4 تُكتب في بايثون:",o:[M("2x4"),M("2*4"),M("2**4"),M("2/4")],a:1,e:"الضرب يُكتب بـ *."},
+   {q:"العملية x² تُكتب في بايثون:",o:[M("x*2"),M("x**2"),M("x^2"),M("2x")],a:1,e:"x**2 تعني x أس 2."},
+   {q:"أول ما يُنفَّذ في ترتيب العمليات:",o:["الجمع والطرح","الضرب والقسمة","الأس","الأقواس"],a:3,e:"الأقواس ثم الأس ثم الضرب والقسمة ثم الجمع والطرح."},
+   {t:'tf',q:"يُنفَّذ الجمع والطرح قبل الضرب والقسمة.",a:false,e:"الضرب والقسمة أولًا."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("print(2+3*4)"),o:[M("20"),M("14"),M("24"),M("9")],a:1,e:"الضرب أولًا: 3×4=12، ثم 2+12=14."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("print((2+3)*4)"),o:[M("14"),M("20"),M("24"),M("9")],a:1,e:"الأقواس أولًا: 5×4=20."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("print(2**3)"),o:[M("6"),M("8"),M("5"),M("9")],a:1,e:"2×2×2=8."},
+   {q:"المعادلة x = a² + 2ab + b² تُكتب في بايثون:",o:[M("x=a**2+2*a*b+b**2"),M("x=a2+2ab+b2"),M("x=a*2+2ab+b*2"),M("x=a^2+2*a*b+b^2")],a:0,e:"** للأس و* للضرب."}
+  ]},
+ {t:"معاملات الإسناد", d:"= و += و -= و *= و /=",
+  learn:[`${M("=")} إسناد القيمة إلى المتغير، مثل ${M("x=6")}.`,
+   `${M("+=")} جمع وإسناد: ${M("x+=3")} تعني ${M("x=x+3")}.`,
+   `${M("-=")} طرح وإسناد، ${M("*=")} ضرب وإسناد، ${M("/=")} قسمة وإسناد.`,
+   `ناتج القسمة ${M("/")} عدد عشري دائمًا: ${M("x=6")} ثم ${M("x/=3")} يعطي ${M("2.0")}.`],
+  qs:[
+   {q:`المعامل ${M("=")} معناه:`,o:["إسناد القيمة","يساوي في المقارنة","جمع وإسناد","القسمة"],a:0,e:"= يُسند قيمة إلى المتغير."},
+   {q:`المعامل ${M("+=")} معناه:`,o:["طرح وإسناد القيمة","جمع وإسناد القيمة","ضرب وإسناد القيمة","قسمة وإسناد القيمة"],a:1,e:"x+=3 تعني x=x+3."},
+   {q:"المعامل الذي يعني (طرح وإسناد القيمة) هو:",o:[M("+="),M("-="),M("*="),M("/=")],a:1,e:"-= للطرح والإسناد."},
+   {q:"المعامل الذي يعني (قسمة وإسناد القيمة) هو:",o:[M("*="),M("/="),M("="),M("+=")],a:1,e:"/= للقسمة والإسناد."},
+   {t:'tf',q:`${M("x+=3")} تعني ${M("x=x+3")}.`,a:true,e:"صحيح."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("x=6\nx+=3\nprint(x)"),o:[M("3"),M("6"),M("9"),M("18")],a:2,e:"6+3=9."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("x=6\nx/=3\nprint(x)"),o:[M("2"),M("2.0"),M("3"),M("18")],a:1,e:"القسمة تعطي عددًا عشريًا: 2.0."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("x=10\nx-=4\nprint(x)"),o:[M("14"),M("6"),M("4"),M("10")],a:1,e:"10−4=6."},
+   {q:"ما مخرج المقطع البرمجي الآتي؟"+C("x=5\nx*=2\nprint(x)"),o:[M("7"),M("10"),M("25"),M("52")],a:1,e:"5×2=10."}
+  ]}
+];
+const FINAL = {t:"التحدي النهائي", d:"12 سؤالًا من كل المراحل", final:true, learn:null};
+
+const KEY='pyjourney-g1-v1';
+let S={name:'',stars:{},g:'f'};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const show=id=>{for(const s of ['start','map','play','certS'])$(s).hidden=s!==id;window.scrollTo(0,0)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const total=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const starStr=n=>'★'.repeat(n)+`<span class="e">${'★'.repeat(3-n)}</span>`;
+const ALL=[...STAGES,FINAL];
+const G=(f,m)=>S.g==='m'?m:f;
+// صيغة المذكر لنصوص الأسئلة الموجّهة (أكملي)
+const GQ=s=>S.g==='m'?s.replace('أكملي','أكمل'):s;
+function applyG(){
+  for(const e of document.querySelectorAll('[data-f]'))e.textContent=G(e.dataset.f,e.dataset.m);
+  for(const b of document.querySelectorAll('.gsel button'))b.setAttribute('aria-pressed',String(b.dataset.g===S.g));
+  document.documentElement.dataset.g=S.g;
+}
+for(const b of document.querySelectorAll('.gsel button'))b.onclick=()=>{S.g=b.dataset.g;save();applyG();if(!$('map').hidden)drawMap()};
+
+function drawMap(){
+  $('tot').textContent='★ '+total();
+  $('hello').textContent='مرحبًا '+S.name+'، إلى أين اليوم؟';
+  const unlocked=i=>i===0||(S.stars[i-1]||0)>0;
+  $('path').innerHTML=ALL.map((s,i)=>{
+    const st=S.stars[i]||0,lk=!unlocked(i);
+    return `<button class="st${lk?' lock':''}${st?' done':''}${s.final?' fin':''}" data-i="${i}" ${lk?'aria-disabled="true"':''}>
+      <span class="n">${s.final?'★':i+1}</span><span><b>${s.t}</b><small>${lk?G('مقفلة — اجتازي المرحلة السابقة','مقفلة — اجتز المرحلة السابقة'):s.d}</small></span>
+      <span class="s">${st?starStr(st):''}</span></button>`}).join('');
+  for(const b of $('path').querySelectorAll('.st'))b.onclick=()=>{const i=+b.dataset.i;if(unlocked(i))openStage(i)};
+}
+
+let cur,qs,qi,right,missed;
+function openStage(i){
+  cur=i;const s=ALL[i];
+  qs=s.final?shuffle(STAGES.flatMap(x=>x.qs)).slice(0,12):shuffle(s.qs);
+  qi=0;right=0;missed=[];
+  show('play');setProg();
+  $('stage').innerHTML=`<div class="card learn"><span class="tag">${s.final?'المرحلة الأخيرة':'المرحلة '+(i+1)}</span><h3>${s.t}</h3>
+    <p style="margin:4px 0 0;color:var(--mut)">بطاقة تذكير قبل الأسئلة:</p><ul>${(s.learn||[G('أسئلة منوّعة من كل المراحل. اجتازي 70٪ منها لتحصلي على شهادتكِ.','أسئلة منوّعة من كل المراحل. اجتز 70٪ منها لتحصل على شهادتكَ.')]).map(l=>`<li>${l}</li>`).join('')}</ul>
+    <button class="go next" id="gq">${G('ابدئي','ابدأ')} الأسئلة (${qs.length})</button></div>`;
+  $('gq').onclick=ask;
+}
+function setProg(){$('prog').style.width=(qs.length?qi/qs.length*100:0)+'%';$('cnt').textContent=qi+'/'+qs.length}
+function ask(){
+  setProg();
+  const q=qs[qi];
+  let opts;
+  if(q.t==='tf')opts=[{h:'صح',ok:q.a===true},{h:'خطأ',ok:q.a===false}];
+  else opts=shuffle(q.o.map((h,k)=>({h,ok:k===q.a})));
+  const L=['أ','ب','ج','د'];
+  $('stage').innerHTML=`<div class="card"><span class="tag">سؤال ${qi+1} من ${qs.length}</span>
+   <div class="q">${GQ(q.q)}</div>
+   <div class="opts${q.t==='tf'?' tf':''}">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${q.t==='tf'?'':`<span class="k">${L[k]}</span>`}<span>${o.h}</span></button>`).join('')}</div>
+   <div id="fb"></div></div>`;
+  const bs=[...$('stage').querySelectorAll('.opt')];
+  bs.forEach(b=>b.onclick=()=>{
+    const o=opts[+b.dataset.k];
+    bs.forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+    if(o.ok)right++;else{b.classList.add('bad');missed.push({q:GQ(q.q),c:opts.find(x=>x.ok).h})}
+    $('fb').innerHTML=`<div class="fb ${o.ok?'ok':'bad'}"><b>${o.ok?G('أحسنتِ، إجابة صحيحة','أحسنتَ، إجابة صحيحة'):'ليست صحيحة'}</b>${q.e}</div>
+     <button class="go next" id="nx">${qi+1<qs.length?'السؤال التالي':'عرض النتيجة'}</button>`;
+    $('nx').onclick=()=>{qi++;qi<qs.length?ask():finish()};
+    $('nx').focus();
+  });
+}
+function finish(){
+  setProg();
+  const s=ALL[cur],p=right/qs.length;
+  const pass=s.final?p>=0.7:p>=0.6;
+  const st=!pass?0:p>=0.9?3:p>=0.75?2:1;
+  if(st>(S.stars[cur]||0)){S.stars[cur]=st;save()}
+  $('tot').textContent='★ '+total();
+  const nextBtn=s.final&&pass?`<button class="go" id="cert">${G('استلمي شهادتكِ','استلم شهادتكَ')}</button>`:pass&&cur+1<ALL.length?`<button class="go" id="nxt">المرحلة التالية</button>`:'';
+  $('stage').innerHTML=`<div class="card res"><div class="big">${starStr(st)}</div>
+   <h3>${pass?(st===3?G('رائع! أتقنتِ هذه المرحلة','رائع! أتقنتَ هذه المرحلة'):G('اجتزتِ المرحلة','اجتزتَ المرحلة')):G('حاولي مرة أخرى','حاول مرة أخرى')}</h3>
+   <p>${G('أجبتِ','أجبتَ')} عن ${right} من ${qs.length} إجابة صحيحة.${pass?'':` ${G('تحتاجين','تحتاج')} ${s.final?'70٪':'60٪'} على الأقل.`}</p>
+   <div class="btns">${nextBtn}<button class="ghost" id="again">إعادة المرحلة</button><button class="ghost" id="tomap">الخريطة</button></div>
+   ${missed.length?`<div class="miss"><h3 style="font-size:20px">${G('راجعي أخطاءكِ','راجع أخطاءكَ')}</h3>${missed.map(m=>`<div>${m.q}<br>الإجابة الصحيحة: <em>${m.c}</em></div>`).join('')}</div>`:''}</div>`;
+  $('again').onclick=()=>openStage(cur);
+  $('tomap').onclick=()=>{drawMap();show('map')};
+  if($('nxt'))$('nxt').onclick=()=>openStage(cur+1);
+  if($('cert'))$('cert').onclick=showCert;
+}
+function showCert(){
+  $('cName').textContent=S.name;
+  $('cStars').textContent='★ '+total()+' نجمة';
+  const d=new Date();
+  $('cDate').textContent='التاريخ: '+d.toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'});
+  show('certS');
+}
+$('begin').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();$('nm').placeholder=G('اكتبي اسمكِ أولًا','اكتب اسمكَ أولًا');return}S.name=n;save();drawMap();show('map')};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('begin').click()});
+$('quit').onclick=()=>{drawMap();show('map')};
+$('back').onclick=()=>{drawMap();show('map')};
+$('reset').onclick=()=>{
+  const b=$('reset');
+  if(b.dataset.c){S={name:'',stars:{},g:S.g};save();delete b.dataset.c;b.textContent='البدء من جديد';$('tot').textContent='★ 0';$('nm').value='';show('start')}
+  else{b.dataset.c=1;b.textContent=G('متأكدة؟ اضغطي مرة أخرى لحذف تقدّمكِ','متأكد؟ اضغط مرة أخرى لحذف تقدّمكَ')}
+};
+applyG();
+if(S.name){drawMap();show('map')}else show('start');
+}
+</script>
+</body>
+</html>
