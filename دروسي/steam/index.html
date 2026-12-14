@@ -81,7 +81,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
    <div><b>تعلّمي</b><span>اقرئي المفاهيم وشاهدي المقطع.</span></div>
    <div><b>نفّذي</b><span>اتبعي الخطوات مع فريقك.</span></div>
    <div><b>طبّقي</b><span>أجيبي عن أسئلة النقاش.</span></div>
-   <div><b>سلّمي</b><span>اكتبي إجاباتك، وانسخيها، والصقيها في منصة مدرستي.</span></div>
+   <div><b>سلّمي</b><span>اكتبي إجاباتك، وانسخيها، والصقيها تعليقًا تحت إعلان البرنامج في قناة التيليقرام.</span></div>
   </div>
   <div class="prog"><span id="progTxt">أنهيتِ 0 من 7 حصص</span><div class="bar"><i id="progBar"></i></div></div>
  </div>
@@ -246,7 +246,7 @@ box.innerHTML=S.map((s,i)=>`<article class="sess" id="s${i+1}"><header><div clas
 <div class="give">${i==3?`<label>رابط مشروعك في المحاكي<input type="text" dir="ltr" data-k="${i}-l"></label>`:""}
 ${s.qs.map((q,j)=>`<label>${q}<textarea data-k="${i}-${j}"></textarea></label>`).join("")}
 <div class="row"><button class="main" data-copy="${i}">نسخ التسليم</button><span class="msg" aria-live="polite"></span></div>
-<small>بعد النسخ: افتحي مهمة الحصة ${i+1} في منصة مدرستي، والصقي النص، وأرفقي الصور أو المقطع.</small></div></div>
+<small>بعد النسخ: افتحي قناة التيليقرام، والصقي النص تعليقًا تحت إعلان البرنامج، وأرفقي الصور أو المقطع في التعليق نفسه.</small></div></div>
 <div class="row" style="justify-content:space-between"><label class="done"><input type="checkbox" data-i="${i}" ${done.includes(i)?"checked":""}> سلّمتُ هذه الحصة</label>${i<6?`<a class="go next" style="margin:0" href="#s${i+2}">الحصة التالية ←</a>`:""}</div></article>`).join("");
 box.querySelectorAll("[data-k]").forEach(el=>{if(dr[el.dataset.k])el.value=dr[el.dataset.k]});
 ["team","cls","mem"].forEach(k=>{const el=document.getElementById(k);if(dr[k])el.value=dr[k];el.addEventListener("input",()=>{dr[k]=el.value;save()})});
